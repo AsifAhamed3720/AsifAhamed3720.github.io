@@ -1,316 +1,61 @@
-# 💼 Asif Ahamed Siddique - Portfolio
+# Asif Ahamed Siddique, portfolio
 
-> AI & ML Engineer | Applied Artificial Intelligence
+AI and full-stack engineer. Live at [asifahamed3720.github.io](https://asifahamed3720.github.io).
 
-[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://asifahamed3720.github.io)
-[![GitHub](https://img.shields.io/badge/github-asifahamed3720-blue)](https://github.com/asifahamed3720)
-[![LinkedIn](https://img.shields.io/badge/linkedin-connect-0077b5)](https://www.linkedin.com/in/asif-ahamed-709279379)
+One cloud of 30,002 points runs through the whole page. It spells my name, then becomes each project as you scroll, and every project is something you can use instead of a screenshot.
 
----
+| Section | Project | What you can do there |
+|---|---|---|
+| Desk | [Smart Student Blueprint](https://smartstudentbp.com), an edtech platform | Open the things on a student's desk, answer exam questions, cut the power |
+| Scan | [From Normals to Mesh](https://github.com/AsifAhamed3720/3d-reconstruction-of-blood-vessels-of--liver), my dissertation | Watch CT outlines become a 3D vessel, turn it, compare any layer with the scan |
+| Crawler | Budgeted web crawler | Race it against breadth-first on recorded pages, or steer one yourself |
+| Turtle | SEATRU, a site for Malaysia's Sea Turtle Research Unit | Bring a tagged turtle to its beach and import her tag file |
+| Budget | Balance Buddy, an Android app | Drop expenses into a budget and see the renewal warning |
+| Skills | | Pick a skill and see where I used it |
 
-## 🌟 About
+## Run it
 
-A modern, responsive portfolio website showcasing my projects and skills in AI, Machine Learning, and Full-Stack Development. Built with vanilla JavaScript ES6 modules, clean HTML, and modular CSS.
+There's nothing to install or build: it's HTML, CSS and JavaScript modules, with the 3D written straight in WebGL2. Modules need a server, so opening `index.html` as a file won't work.
 
-**Live Site:** [asifahamed3720.github.io](https://asifahamed3720.github.io)
-
----
-
-## ✨ Features
-
-### 🎨 **Interactive Design**
-- **3D Card Tilt Effect** - Cards respond to mouse movement with realistic 3D rotation
-- **Dynamic Cursor Shadows** - Shadows follow cursor position for immersive lighting
-- **Image Hover Effects** - Project images slide out smoothly on hover
-- **Lightbox Gallery** - Click images for full-screen view with smooth animations
-- **Scroll Reveals** - Headings rise word by word, path labels decode, cards slide in and the 95% figure rolls like an odometer (`js/modules/scroll-animations.js` + `css/components/motion.css`). Hidden states only apply once the script adds `.motion-ready`, so with JS off or reduced motion the page is simply static
-- **Day/Night Wipe** - The theme spreads out from the toggle as a circle (View Transitions), and the nav underline follows the section being read
-
-### 🚀 **Performance**
-- **Modular ES6 JavaScript** - Clean, maintainable code split into logical modules
-- **Optimized Animations** - GPU-accelerated CSS transforms
-- **Responsive Design** - Mobile-first approach with breakpoints at 480px, 768px, 1024px
-- **Fast Loading** - Minimal dependencies, no external libraries required
-
-### 📱 **Mobile Optimized**
-- Automatic effect disabling on mobile for better performance
-- Touch-friendly interface
-- Responsive images with smart scaling
-- Reduced motion support for accessibility
-
-### 🎯 **Projects Showcase**
-**Flagship:** [Smart Student Blueprint](https://smart-student-blueprint.vercel.app/), a live education
-platform (courses, bKash payments, IELTS exams, grading), leads the projects section:
-a plain-language pitch beside the real screens, a learner / educator walkthrough
-(`js/modules/flagship.js`), the numbers, and the roadmap.
-
-Four more in the projects showcase:
-1. **From Normals to Mesh** - 3D reconstruction pipeline (Computer Vision)
-2. **Balance Buddy** - Android budgeting app (Mobile Development)
-3. **SEATRU Platform** - Crowdfunding web platform (Full-Stack)
-4. **Intelligent Web Crawler** - AI-powered crawler (Machine Learning)
-
----
-
-## 🏗️ Architecture
-
-### **Modular Structure**
-```
-portfolio/
-├── index.html                    # Main HTML file
-├── css/
-│   ├── main.css                  # CSS entry point (imports all modules)
-│   ├── base.css                  # Variables, typography, global styles
-│   ├── animations.css            # Keyframe animations
-│   ├── responsive.css            # Media queries
-│   └── components/
-│       ├── cards.css             # Project card styles
-│       ├── images.css            # Image positioning & effects
-│       ├── lightbox.css          # Lightbox modal
-│       └── dynamic-shadows.css   # Cursor-based shadows
-├── js/
-│   ├── main.js                   # Application entry point
-│   ├── constants.js              # Configuration values
-│   ├── utils.js                  # Shared helper functions
-│   └── modules/
-│       ├── card-manager.js       # Card width & scaling logic
-│       ├── lightbox.js           # Image lightbox functionality
-│       ├── card-tilt.js          # 3D tilt effect
-│       └── dynamic-shadows.js    # Dynamic shadow system
-├── images/                       # Project screenshots
-└── Files/                        # Resume PDF
-```
-
-### **Design Principles**
-- ✅ **Separation of Concerns** - Each module has a single responsibility
-- ✅ **DRY (Don't Repeat Yourself)** - Shared logic in utilities
-- ✅ **Feature Flags** - Easy enable/disable of effects
-- ✅ **Performance First** - Debounced events, cached selectors
-- ✅ **Accessibility** - Semantic HTML, keyboard navigation, reduced motion
-
----
-
-## 🛠️ Technologies
-
-### **Frontend**
-- **HTML5** - Semantic markup
-- **CSS3** - Modern features (Grid, Flexbox, Custom Properties, Transforms)
-- **JavaScript ES6+** - Modules, Classes, Arrow Functions, Async/Await
-
-### **Key Features**
-- **ES6 Modules** - Native browser module system
-- **CSS Custom Properties** - Dynamic theming
-- **Intersection Observer** - Scroll animations
-- **CSS Transforms** - 3D effects and animations
-
-### **No Build Tools Required**
-- Pure vanilla JavaScript (no frameworks)
-- No npm, webpack, or bundlers needed
-- Works directly on GitHub Pages
-- Instant deployment
-
----
-
-## 🚀 Quick Start
-
-### **View Live**
-Simply visit: [asifahamed3720.github.io](https://asifahamed3720.github.io)
-
-### **Run Locally**
-Since this uses ES6 modules, you need a local server:
-
-**Option 1: Python**
 ```bash
-cd portfolio
 python -m http.server 8000
-# Open http://localhost:8000
 ```
 
-**Option 2: Node.js**
-```bash
-cd portfolio
-npx serve
-# Open http://localhost:3000
+Then open <http://localhost:8000>.
+
+## How it's laid out
+
+```
+index.html        All the words, the short version and the stories
+css/style.css     Both themes, every layout
+js/app.js         Ties the scroll position to the scenes and runs each frame
+js/scene.js       The WebGL2 drawing: points, arrows, vessel surface
+js/shapes.js      Turns pictures and words into places for the points
+js/worlds.js      Each section's own colours
+js/nav.js, skills.js, end.js, sheets.js, theme.js
+                  The menu line, the skills, the ending, the dialogs, dark and light
+js/desk.js, room.js, exam.js                  Smart Student Blueprint
+js/mesh.js, layers.js, vessel-*.js, ct-layers.js   From Normals to Mesh
+js/race.js, web.js, web-data.js               Web crawler
+js/sea.js, beach.js, turtle.js, swim.js       SEATRU
+js/budget.js                                  Balance Buddy
+fonts/, images/   Cormorant Garamond, the stills and the share picture
+Files/            My CV
 ```
 
-**Option 3: VS Code**
-- Install "Live Server" extension
-- Right-click `index.html` → "Open with Live Server"
+## When things aren't ideal
 
-> ⚠️ **Note:** Double-clicking `index.html` won't work due to CORS restrictions with ES6 modules. Use a local server.
+- **No WebGL2:** the page switches to still pictures and 2D drawings, and everything stays readable.
+- **Reduced motion:** things change in place instead of moving.
+- **Slow devices:** the words come first and the 3D loads after them. Phones get fewer points, and any device that struggles drops to fewer still.
 
----
+## Where the data comes from
 
-## 📂 Project Structure Explained
+- The vessel comes from my dissertation code, in a corrected run from 2026, on a scan from the public 3D-IRCADb-01 set (IRCAD, France).
+- The crawl race was recorded on [fisheries.noaa.gov](https://www.fisheries.noaa.gov) in December 2026: 40 visits for each crawler, one run per topic. It's a demonstration, not a benchmark.
+- The turtle, her route, the nests and the budget amounts are made up, and the page says so.
+- Headings are set in [Cormorant Garamond](https://github.com/CatharsisFonts/Cormorant), under the SIL Open Font License.
 
-### **CSS Organization**
-```css
-/* main.css - Entry point */
-@import './base.css';              /* Variables, resets, typography */
-@import './animations.css';        /* Keyframes */
-@import './components/cards.css';  /* Project cards */
-@import './components/images.css'; /* Image effects */
-@import './components/lightbox.css'; /* Modal */
-@import './components/dynamic-shadows.css'; /* Shadows */
-@import './responsive.css';        /* Media queries */
-```
+## Contact
 
-### **JavaScript Organization**
-```javascript
-// main.js - Entry point
-import { FEATURES } from './constants.js';
-import cardManager from './modules/card-manager.js';
-import lightbox from './modules/lightbox.js';
-import cardTilt from './modules/card-tilt.js';
-import dynamicShadows from './modules/dynamic-shadows.js';
-
-// Initialize all features
-cardManager.init();
-lightbox.init();
-cardTilt.init();
-dynamicShadows.init();
-```
-
----
-
-## ⚙️ Configuration
-
-Easily customize features in `js/constants.js`:
-
-```javascript
-// Feature flags
-export const FEATURES = {
-  cardTilt: true,          // 3D tilt effect
-  dynamicShadows: true,    // Cursor-based shadows
-  lightbox: true,          // Image lightbox
-};
-
-// Card configuration
-export const CARD_CONFIG = {
-  imageWidth: 220,         // Image width in pixels
-  edgeGap: 48,            // Gap from screen edge
-  minImageScale: 0.4      // Minimum scale factor
-};
-
-// Tilt configuration
-export const TILT_CONFIG = {
-  maxRotationX: 8,        // Max X rotation (degrees)
-  maxRotationY: 8,        // Max Y rotation (degrees)
-  translateY: -10         // Lift amount (pixels)
-};
-```
-
----
-
-## 🎨 Customization
-
-### **Change Colors**
-Edit `css/base.css`:
-```css
-:root {
-  --primary-blue: #4da3ff;
-  --primary-purple: #8f7bff;
-  --bg-dark: #0a0a0a;
-  /* ... more variables */
-}
-```
-
-### **Add New Projects**
-Add to `index.html`:
-```html
-<div class="project-wrapper">
-  <img src="images/left.png" class="project-image left" alt="...">
-  <img src="images/right.png" class="project-image right" alt="...">
-  
-  <div class="project-card">
-    <h3>Project Name</h3>
-    <p class="project-subtitle">Description</p>
-    <p>Full project description...</p>
-    
-    <ul>
-      <li>Feature 1</li>
-      <li>Feature 2</li>
-    </ul>
-    
-    <p class="tech">
-      <strong>Tech:</strong> React, Node.js, MongoDB
-    </p>
-  </div>
-</div>
-```
-
-### **Disable Features**
-Edit `js/constants.js`:
-```javascript
-export const FEATURES = {
-  cardTilt: false,         // Disable 3D tilt
-  dynamicShadows: false,   // Disable dynamic shadows
-  lightbox: true,          // Keep lightbox
-};
-```
-
----
-
-## 📱 Browser Support
-
-| Browser | Version | Support |
-|---------|---------|---------|
-| Chrome | 61+ | ✅ Full |
-| Firefox | 60+ | ✅ Full |
-| Safari | 11+ | ✅ Full |
-| Edge | 16+ | ✅ Full |
-| Mobile Safari | iOS 11+ | ✅ Full |
-| Chrome Mobile | Latest | ✅ Full |
-
-**ES6 Module Support Required** - All modern browsers supported
-
----
-
-## 🤝 Contributing
-
-This is a personal portfolio, but suggestions are welcome! If you find a bug or have an improvement idea:
-
-1. Open an issue describing the problem/suggestion
-2. Feel free to fork and submit a pull request
-
----
-
-## 📄 License
-
-Feel free to use this code as inspiration for your own portfolio, but please don't copy it entirely. Make it your own! 🎨
-
----
-
-## 📬 Contact
-
-**Asif Ahamed Siddique**
-
-- 🌐 Portfolio: [asifahamed3720.github.io](https://asifahamed3720.github.io)
-- 💼 LinkedIn: [linkedin.com/in/asif-ahamed-709279379](https://www.linkedin.com/in/asif-ahamed-709279379)
-- 💻 GitHub: [@Asifahamed3720](https://github.com/Asifahamed3720)
-- 📧 Email: asif.ahamed3720@gmail.com
-
----
-
-## 🙏 Acknowledgments
-
-- **Design Inspiration**: Modern web design trends, glassmorphism
-- **Icons**: SVG icons inline (no external dependencies)
-- **Fonts**: System fonts for optimal performance
-
----
-
-## 📊 Stats
-
-![Code Size](https://img.shields.io/github/languages/code-size/asifahamed3720/asifahamed3720.github.io)
-![Last Commit](https://img.shields.io/github/last-commit/asifahamed3720/asifahamed3720.github.io)
-![Website Status](https://img.shields.io/website?url=https%3A%2F%2Fasifahamed3720.github.io)
-
----
-
-<div align="center">
-
-**Built with ❤️ by Asif Ahamed Siddique**
-
-
-</div>
+[LinkedIn](https://www.linkedin.com/in/asif-ahamed-709279379) · [GitHub](https://github.com/AsifAhamed3720) · asif.ahamed3720@gmail.com

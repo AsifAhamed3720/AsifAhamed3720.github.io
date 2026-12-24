@@ -1,867 +1,325 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="icon" type="image/png" href="images/favicon.png">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0a0a">
-  <meta name="description" content="Asif Ahamed Siddique — AI & ML engineer specializing in 3D reconstruction, applied machine learning, and full-stack systems.">
-  <title>Asif Ahamed Siddique | AI & ML Engineer</title>
-
-  <!-- Self-hosted display font: preload so headings don't flash -->
-  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-
-  <!-- Open Graph / social preview -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Asif Ahamed Siddique | AI & ML Engineer">
-  <meta property="og:description" content="3D reconstruction, applied machine learning, and full-stack systems — with interactive project demos.">
-  <meta name="twitter:card" content="summary_large_image">
-  
-  <!-- Critical CSS to prevent flash -->
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: #0a0a0a;
-    }
-    html[data-theme="light"], html[data-theme="light"] body {
-      background: #f5f5f5;
-    }
-  </style>
-  
-  <!-- Main stylesheet (imports all CSS modules) -->
-  <link rel="stylesheet" href="css/main.css">
-
-  <!-- Import map for the lazy-loaded 3D mesh viewer (three.js from CDN;
-       only fetched when the projects section approaches the viewport) -->
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    }
-  }
-  </script>
-  
-  <!-- Theme detection script - MUST run before page renders -->
-  <script>
-    // Set theme BEFORE page renders to prevent flash
-    (function() {
-      let theme = localStorage.getItem('theme');
-      
-      if (!theme) {
-        // Check system preference
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-          theme = 'light';
-        } else {
-          theme = 'dark';
-        }
-      }
-      
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-    
-    // Scroll to top immediately before page renders
-    if (history.scrollRestoration) {
-      history.scrollRestoration = 'manual';
-    }
-    
-    // Force scroll to top before anything renders
-    document.addEventListener('DOMContentLoaded', function() {
-      window.scrollTo(0, 0);
-    });
-    
-    // Also on beforeunload
-    window.addEventListener('beforeunload', function() {
-      window.scrollTo(0, 0);
-    });
-    
-    // Immediate scroll
-    window.scrollTo(0, 0);
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asif Ahamed Siddique | AI and full-stack engineer</title>
+<meta name="description" content="Asif Ahamed Siddique, AI and full-stack engineer. Five projects you can play with: an edtech platform, 3D liver vessels from CT scans, a web crawler, a sea turtle site and a budgeting app.">
+<meta name="theme-color" content="#0b0a10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f5f9" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://asifahamed3720.github.io/">
+<meta property="og:title" content="Asif Ahamed Siddique | AI and full-stack engineer">
+<meta property="og:description" content="AI and full-stack engineer. Five projects you can play with: an edtech platform, 3D liver vessels from CT scans, a web crawler, a sea turtle site and a budgeting app.">
+<!-- Sites that show a preview need the picture's full address. -->
+<meta property="og:image" content="https://asifahamed3720.github.io/images/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+// Before the first paint, so the page never flashes the other theme.
+{ let t; try { t = localStorage.getItem("theme"); } catch {}
+  const root = document.documentElement;
+  root.dataset.theme = t || root.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  // Headings the points will spell stay clear until they do, or until it is plain they won't.
+  root.classList.add("points", "at-top", "staged");
+  setTimeout(() => { window.pointsReady || root.classList.remove("points", "at-top"); window.stepsReady || root.classList.remove("staged"); }, 3000); }
+</script>
+<link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-garamond-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="js/app.js">
+<link rel="modulepreload" href="js/desk.js">
+<link rel="modulepreload" href="js/exam.js">
+<link rel="modulepreload" href="js/room.js">
+<link rel="modulepreload" href="js/sea.js">
+<link rel="modulepreload" href="js/beach.js">
+<link rel="modulepreload" href="js/turtle.js">
+<link rel="modulepreload" href="js/swim.js">
+<link rel="modulepreload" href="js/sample.js">
+<link rel="modulepreload" href="js/shapes.js">
+<link rel="modulepreload" href="js/web.js">
+<link rel="modulepreload" href="js/web-data.js">
+<link rel="modulepreload" href="js/race.js">
+<link rel="modulepreload" href="js/budget.js">
+<link rel="modulepreload" href="js/layers.js">
+<link rel="modulepreload" href="js/sheets.js">
+<link rel="modulepreload" href="js/skills.js">
+<link rel="modulepreload" href="js/worlds.js">
+<link rel="modulepreload" href="js/end.js">
+<link rel="modulepreload" href="js/nav.js">
+<link rel="modulepreload" href="js/theme.js">
 </head>
-<body class="loading">
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
 
-  <!-- Loading Screen -->
-  <div id="loading-screen" class="loading-screen">
-    <div class="loading-content">
-      <svg class="loading-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <g class="bm-edges">
-          <path pathLength="1" d="M16 7 L8 25"/><path pathLength="1" d="M16 7 L24 25"/><path pathLength="1" d="M11 18 L21 18"/>
-        </g>
-        <g class="bm-nodes">
-          <circle cx="16" cy="7" r="3"/><circle cx="8" cy="25" r="2.4"/><circle cx="24" cy="25" r="2.4"/>
-          <circle cx="11" cy="18" r="2"/><circle cx="21" cy="18" r="2"/>
-        </g>
-      </svg>
-      <p class="loading-name">Asif Ahamed Siddique</p>
+<header>
+  <a href="#top">Asif Ahamed Siddique</a>
+  <nav aria-label="Projects"><a href="#ssb" data-name="Smart Student Blueprint">Desk</a><a href="#scan" data-name="From Normals to Mesh">Scan</a><a href="#race" data-name="Budgeted web crawler">Crawler</a><a href="#seatru" data-name="SEATRU">Turtle</a><a href="#balance" data-name="Balance Buddy">Budget</a><a href="#path" class="brief" data-name="What I've built with">Skills</a><canvas aria-hidden="true"></canvas></nav>
+  <a href="#short" data-open="short" class="brief">Short version</a>
+  <button type="button" id="theme" aria-label="Switch theme"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg></button>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div>
+      <h1 id="my-name">Asif Ahamed Siddique</h1>
+      <div id="hero-words">
+      <p>AI and full-stack engineer. I'm a Klaviyo developer at Artic Maze, and I built an edtech platform that I run with my co-founder. You can play with everything on this page, so go ahead and try to break it.</p>
+      <p class="go"><a class="btn" href="#ssb">Try to break it</a><button class="btn quiet" type="button" data-open="short">Short version</button></p>
+      </div>
     </div>
+    <a id="showing" href="#scan">From Normals to Mesh</a>
+  </section>
+
+  <section class="wrap" id="ssb">
+    <div class="open">
+      <h2 id="ssb-name" style="--r:10.4;--r2:6.16"><span>Smart Student</span> <span>Blueprint</span></h2>
+      <div class="say"><p class="lead">Everything an examinee needs, at their own desk.</p><p>I wanted students all over Bangladesh to have proper help on their way to higher education, wherever they live. So lessons, practice exams, marking and speaking practice are in one place, paid for with the bKash they already use. Tap anything on the desk.</p></div>
+      <div class="facts"><p>Designed and built by me, run with my co-founder since May 2026<br>Next.js, TypeScript, FastAPI, PostgreSQL</p><p><a class="link" href="https://smartstudentbp.com/" target="_blank" rel="noopener">smartstudentbp.com</a><button class="link" type="button" data-open="case-exam">The story behind it</button></p></div>
+    </div>
+
+    <div class="home">
+      <div id="room">
+        <i id="shine"></i><i class="steam"></i>
+        <div id="things" role="group" aria-label="Things on the desk"></div>
+        <button type="button" class="btn" id="power">Power cut</button>
+      </div>
+      <p id="desk-say" role="status"></p>
+      <div class="hand">
+        <div class="device" id="device" data-kind="phone" data-tab="questions">
+        <div class="exam" id="paper">
+          <div class="exam-top"><b>Reading practice</b><span id="exam-saved" role="status"></span><time id="exam-clock" aria-label="Time left">3:00</time></div>
+          <p id="exam-banner" hidden>Your answers aren't reaching us right now. Keep working and we'll keep trying.</p>
+          <div class="exam-tabs" id="exam-tabs" role="group" aria-label="Show"><button type="button" value="passage">Passage</button><button type="button" value="questions">Questions</button></div>
+          <div class="exam-body"><article id="exam-passage" tabindex="0" aria-label="Passage"></article><div id="exam-questions" tabindex="0" role="group" aria-label="Questions"></div></div>
+          <p id="exam-note" role="status"></p>
+          <div class="exam-foot"><nav id="exam-nav" aria-label="Questions"><a href="#q1">1</a><a href="#q2">2</a><a href="#q3">3</a></nav><span id="exam-count">0/3</span><button type="button" id="exam-submit">Submit</button></div>
+        </div>
+        </div>
+      </div>
+    </div>
+    <p class="small">The course, the prices and the people are made up for this page.</p>
+  </section>
+
+  <div id="story">
+    <i class="mark edge"></i><i class="mark"></i><i class="mark"></i><i class="mark"></i><i class="mark"></i><i class="mark edge"></i>
+    <div class="rail" aria-hidden="true"><div><i></i><i></i><i></i><i></i></div></div>
+    <section class="step" id="scan">
+      <div>
+        <h2 class="giant" style="--r:9.78;--r2:6.16"><span>From Normals</span> <span>to Mesh</span></h2>
+        <p class="lead">A scan arrives as slices.</p>
+        <p>CT sees the body one thin layer at a time. In every layer, the liver's blood vessels are marked, which leaves their outline.</p>
+        <p class="small">My dissertation, October 2024 to May 2025<br>Python, Open3D, SimpleITK, SciPy</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <div>
+        <h2>The outlines become points</h2>
+        <p>Stacked back together, the layers give a cloud of points on the vessel wall. Nothing joins them yet. A computer can't tell a tube from a mist.</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <div>
+        <h2>Each point has to learn which way is out</h2>
+        <p>Fitting a small flat patch around a point gives it a direction, but not which side is the outside. Here, <b class="wrong">half started out pointing inwards</b>, like a coin toss.</p>
+        <p>My first method looks up, for each point, which way leads <b class="right">out of the marked vessel</b>, and flips the ones that disagree. These are its real directions, from a corrected run in 2026.</p>
+      </div>
+    </section>
+
+    <section class="step" id="closing">
+      <div>
+        <h2>Then a surface closes around them</h2>
+        <p>A method called screened Poisson reconstruction turns the points and directions into one closed surface. The scan's points sit 0.1 mm from it on average, and one 3D pixel of the scan is 0.72 mm wide. Check any layer yourself.</p>
+        <div id="layers">
+          <canvas id="layer-view" role="img" aria-label="One layer of the scan: its outline points, with my surface's cut drawn over them"></canvas>
+          <label for="layer"><input type="range" id="layer" min="0" max="183" value="96"><output id="layer-out" for="layer">Layer 97 of 184</output></label>
+          <p class="small"><i class="key dots"></i>scan outline <i class="key line"></i>my surface, cut at that height</p>
+        </div>
+        <p class="go"><button class="link" type="button" data-open="case-vessel">The story behind it</button><a class="link" href="https://github.com/AsifAhamed3720/3d-reconstruction-of-blood-vessels-of--liver" target="_blank" rel="noopener">Source code</a></p>
+      </div>
+    </section>
+
+    <section class="bridge" aria-hidden="true"></section>
   </div>
 
-  <!-- Cursor Glow -->
-  <div class="cursor-glow"></div>
-
-  <!-- Navigation Header -->
-  <nav id="main-nav" class="main-nav">
-    <div class="nav-content">
-      <a href="#" class="nav-logo" aria-label="Asif Ahamed — home">
-        <svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false">
-          <g class="bm-edges" fill="none" stroke-linecap="round">
-            <path d="M16 7 L8 25"/><path d="M16 7 L24 25"/><path d="M11 18 L21 18"/>
-          </g>
-          <g class="bm-nodes">
-            <circle cx="16" cy="7" r="3"/><circle cx="8" cy="25" r="2.4"/><circle cx="24" cy="25" r="2.4"/>
-            <circle cx="11" cy="18" r="2"/><circle cx="21" cy="18" r="2"/>
-          </g>
-        </svg>
-        <span class="brand-name">Asif Ahamed</span>
-      </a>
-      <div class="nav-links">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#contact" class="nav-link">Contact</a>
-        <span class="nav-ind" aria-hidden="true"></span>
-        <a href="Files/Asif_Ahamed_Siddique_resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost btn-sm nav-cv">Download CV</a>
-        <!-- Theme toggle (desktop) -->
-        <button id="theme-toggle" class="theme-toggle theme-toggle-desktop" aria-label="Toggle theme">
-          <!-- both icons ship; theme-toggle.css shows the one for the other theme -->
-          <svg class="ti-sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <svg class="ti-moon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-      </div>
-      <div class="mobile-nav-controls">
-        <button id="theme-toggle-mobile" class="theme-toggle theme-toggle-mobile" aria-label="Toggle theme">
-          <!-- both icons ship; theme-toggle.css shows the one for the other theme -->
-          <svg class="ti-sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <svg class="ti-moon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+  <section class="wrap" id="race">
+    <div class="open">
+      <h2 style="--r:9.25;--r2:5.06"><span>Budgeted</span> <span>web crawler</span></h2>
+      <div class="say"><p class="lead">Which pages are worth the visit?</p><p>Two crawlers start on the home page of NOAA Fisheries, the US ocean agency. Breadth-first opens links in the order it finds them. Mine judges every link on the page and opens the most promising one next.</p></div>
+      <div class="facts"><p>Spring 2025, rewritten November 2026<br>Python, Sentence-BERT, PyTorch, asyncio</p><p><button class="link" type="button" data-open="case-crawler">The story behind it</button></p></div>
     </div>
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobile-menu">
-      <a href="#about" class="mobile-menu-link">About</a>
-      <a href="#skills" class="mobile-menu-link">Skills</a>
-      <a href="#projects" class="mobile-menu-link">Projects</a>
-      <a href="#contact" class="mobile-menu-link">Contact</a>
-      <a href="Files/Asif_Ahamed_Siddique_resume.pdf" target="_blank" rel="noopener" class="mobile-menu-link">Download CV</a>
+
+    <div class="controls">
+      <span>Look for</span> <div class="topics" role="group" aria-label="Topic to look for" id="topics"></div>
+      <label for="budget">and stop after <input type="range" id="budget" min="10" max="40" value="30" aria-label="Pages to visit"> <output id="budget-out" for="budget">30 pages</output></label>
+      <div class="runs"><button class="btn" type="button" id="run">Run it again</button> <button class="link" type="button" id="steer">Crawl it yourself</button></div>
     </div>
-    <!-- reading progress along the bottom edge of the bar -->
-    <div class="nav-progress" aria-hidden="true"></div>
-  </nav>
 
-  <!-- ===== HERO ===== -->
-  <section class="hero-section">
-    <div class="hero-content">
-      <h1 class="hero-title">
-        <span class="gradient-text">Asif Ahamed Siddique</span>
-      </h1>
-      <p class="hero-subtitle">
-        AI &amp; ML Engineer · Applied Artificial Intelligence
-      </p>
-      <p class="hero-description">
-        BSc (Hons) Computer Science with Artificial Intelligence<br>
-        University of Nottingham Malaysia
-      </p>
+    <div id="picks" hidden><p id="picks-say" role="status"></p><div id="pick-list" role="group" aria-label="Links you can open"></div></div>
 
-      <div class="hero-cta">
-        <a href="#projects" class="btn btn-primary cta-primary">
-          <span>View My Work</span>
-          <svg class="arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
-        <a href="#contact" class="btn btn-ghost cta-secondary">
-          <span>Get in Touch</span>
-        </a>
-      </div>
+    <div class="panels">
+      <figure data-side="0"><figcaption><b>Breadth-first</b><span class="score"></span></figcaption><canvas role="img" aria-label="Breadth-first crawler moving through the web of pages"></canvas><div class="cells" aria-hidden="true"></div></figure>
+      <figure data-side="1"><figcaption><b>My crawler</b><span class="score"></span></figcaption><canvas role="img" aria-label="My crawler moving through the same web of pages"></canvas><div class="cells" aria-hidden="true"></div></figure>
     </div>
-    <a href="#about" class="scroll-cue" aria-label="Scroll to About">
-      <span class="scroll-cue-line"></span>
-    </a>
-  </section>
+    <p class="small" id="verdict" role="status"></p>
+    <p class="small">A real run, recorded on 23 December 2026: 155 pages of fisheries.noaa.gov, one run for each topic. A page is on topic when its text names the topic at least three times. That is a plain word count, so my crawler doesn't mark its own work.</p>
 
-  <!-- ===== ABOUT ===== -->
-  <section id="about" class="about-section">
-    <header class="section-head">
-      <span class="section-path" data-scramble aria-hidden="true">~/about</span>
-      <h2 data-split>About Me</h2>
-      <span class="section-rule" aria-hidden="true"></span>
-    </header>
-    <div class="about-content">
-      <p data-split="blur">
-        I'm an aspiring AI & ML Engineer passionate about leveraging artificial intelligence
-        to solve complex real-world problems. With expertise spanning computer vision, 
-        full-stack development, and intelligent systems, I focus on building solutions 
-        that make a tangible impact.
-      </p>
+    <div class="real">
+      <h3>On-topic pages after 40 visits</h3>
+      <dl>
+        <div><dd>38 <small>against 4</small></dd><dt>Sea turtles</dt></div>
+        <div><dd>39 <small>against 5</small></dd><dt>Whales</dt></div>
+        <div><dd>29 <small>against 0</small></dd><dt>Climate change</dt></div>
+      </dl>
+      <p>This is my second version. The first one scored 95%, by a measure that was too easy. <button class="link" type="button" data-open="case-crawler">How I found out</button></p>
     </div>
   </section>
 
-  <!-- ===== SKILLS & TECHNOLOGIES ===== -->
-  <section id="skills" class="skills-section">
-    <header class="section-head">
-      <span class="section-path" data-scramble aria-hidden="true">~/skills</span>
-      <h2 data-split>Skills &amp; Technologies</h2>
-      <span class="section-rule" aria-hidden="true"></span>
-    </header>
-    <div class="skills-container">
-      <div class="skill-category-large">
-        <div class="skill-category-header">
-          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
-          </svg>
-          <h3>Languages</h3>
-        </div>
-        <div class="skill-tags-large">
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">JavaScript</span>
-          <span class="skill-tag">Java</span>
-          <span class="skill-tag">C++</span>
-          <span class="skill-tag">C</span>
-          <span class="skill-tag">Kotlin</span>
-          <span class="skill-tag">HTML</span>
-          <span class="skill-tag">CSS</span>
-        </div>
+  <section class="sea" id="seatru">
+    <div id="sea-stage">
+      <canvas id="beach" aria-hidden="true"></canvas>
+      <canvas id="sea-map" aria-hidden="true"></canvas>
+      <ol id="nests" aria-label="Three nests on the beach"></ol>
+      <div class="sea-words">
+        <h2 class="giant" style="--r:3.97;--r2:3.97">SEATRU</h2>
+        <p class="lead">Bring a turtle back to its beach.</p>
+        <p>We built a website for Malaysia's Sea Turtle Research Unit. My part included the import that turns a spreadsheet of satellite tag positions into points on the map.</p>
+        <p class="small">University team of four, 2023 to 2024<br>Laravel, PHP, MySQL, React</p>
+        <p><button class="link" type="button" data-open="case-seatru">The story behind it</button></p>
       </div>
-
-      <div class="skill-category-large">
-        <div class="skill-category-header">
-          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-            <line x1="8" y1="21" x2="16" y2="21"></line>
-            <line x1="12" y1="17" x2="12" y2="21"></line>
-          </svg>
-          <h3>Frameworks & Libraries</h3>
-        </div>
-        <div class="skill-tags-large">
-          <span class="skill-tag">React</span>
-          <span class="skill-tag">Laravel</span>
-          <span class="skill-tag">PyTorch</span>
-          <span class="skill-tag">TensorFlow</span>
-          <span class="skill-tag">Firebase</span>
-          <span class="skill-tag">Firestore</span>
-        </div>
-      </div>
-
-      <div class="skill-category-large">
-        <div class="skill-category-header">
-          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-          </svg>
-          <h3>Tools & Platforms</h3>
-        </div>
-        <div class="skill-tags-large">
-          <span class="skill-tag">Git</span>
-          <span class="skill-tag">Docker</span>
-          <span class="skill-tag">Linux</span>
-          <span class="skill-tag">VS Code</span>
-          <span class="skill-tag">MySQL</span>
-          <span class="skill-tag">Android Studio</span>
-        </div>
-      </div>
-
-      <div class="skill-category-large">
-        <div class="skill-category-header">
-          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-          <h3>Specializations</h3>
-        </div>
-        <div class="skill-tags-large">
-          <span class="skill-tag">Machine Learning</span>
-          <span class="skill-tag">Web Development</span>
-          <span class="skill-tag">Natural Language Processing</span>
-          <span class="skill-tag">Computer Vision</span>
-          <span class="skill-tag">API Integration</span>
-        </div>
+      <div class="give">
+        <p><b>Tag file</b></p>
+        <table id="tags"></table>
+        <button class="btn" type="button" id="import">Import the file</button>
+        <p class="small" id="import-line" role="status">Import it, then import it again. The turtle, route and nests are made up.</p>
       </div>
     </div>
   </section>
 
-  <!-- ===== PROJECTS ===== -->
-  <section id="projects">
-    <header class="section-head">
-      <span class="section-path" data-scramble aria-hidden="true">~/projects</span>
-      <h2 data-split>Featured Projects</h2>
-      <span class="section-rule" aria-hidden="true"></span>
-    </header>
-
-    <!-- Flagship: Smart Student Blueprint, introduced as a product rather than
-         a card. Written for readers who don't read code; the numbers roll like
-         the 95% figure, and the learner/educator switch is js/modules/flagship.js. -->
-    <div id="flagship" class="flagship" role="group" aria-labelledby="flagship-title">
-      <div class="fs-intro">
-        <div class="fs-pitch">
-          <p class="fs-eyebrow">Flagship project</p>
-          <h3 id="flagship-title" class="fs-title">Smart Student Blueprint</h3>
-          <p class="fs-status">
-            <span class="fs-live"><span class="fs-live-dot" aria-hidden="true"></span>Live in production</span>
-            <span>Built solo</span>
-            <span>Made for Bangladesh</span>
-          </p>
-          <p class="fs-lead">A complete online school, from the first lesson to the final grade.</p>
-          <p class="fs-summary">
-            Most course sites stop at the video. Smart Student Blueprint takes a learner the whole way:
-            finding a course, paying with the mobile wallet already on their phone, learning at their
-            own pace, then sitting a full-length IELTS test that looks and behaves like the real
-            computer-based exam, with their band score worked out the moment they submit.
-          </p>
-          <p class="fs-summary">
-            Teachers get everything needed to run it, from writing the exam to confirming payments and
-            watching revenue. I designed, built and run it myself, since May 2026.
-          </p>
-          <div class="fs-actions">
-            <a href="https://smart-student-blueprint.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener">
-              <span>Visit the platform</span>
-              <svg class="arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="8 7 17 7 17 16"></polyline>
-              </svg>
-            </a>
-            <a href="#fs-how" class="btn btn-ghost"><span>See how it works</span></a>
-          </div>
-        </div>
-
-        <div class="fs-devices">
-          <figure class="fs-laptop">
-            <div class="fs-screen">
-              <img class="fs-shot" src="images/SSBleft.jpg" alt="An IELTS Academic Reading paper on a laptop: the passage and its questions side by side, with a 1–40 question navigator" loading="lazy">
-            </div>
-          </figure>
-          <figure class="fs-phone">
-            <img class="fs-shot" src="images/SSBright.jpg" alt="The same IELTS paper on a phone, switching between the passage and the questions" loading="lazy">
-          </figure>
-          <p class="fs-caption">A real IELTS Reading paper, as a student sits it. Click or tap either screen to enlarge.</p>
-        </div>
-      </div>
-
-      <div class="fs-how" id="fs-how">
-        <div class="fs-how-head">
-          <h3>Two sides of one platform</h3>
-          <div class="fs-tabs" role="tablist" aria-label="Who it is for">
-            <span class="fs-tab-ind" aria-hidden="true"></span>
-            <button class="fs-tab" type="button" role="tab" id="fs-tab-learners" aria-controls="fs-learners" aria-selected="true">For learners</button>
-            <button class="fs-tab" type="button" role="tab" id="fs-tab-educators" aria-controls="fs-educators" aria-selected="false" tabindex="-1">For educators</button>
-          </div>
-        </div>
-
-        <ol class="fs-steps" id="fs-learners" role="tabpanel" aria-labelledby="fs-tab-learners">
-          <li class="fs-step">
-            <span class="fs-step-num">01</span>
-            <h4>Find a course</h4>
-            <p>Browse free and paid courses, and try the preview lessons before paying anything.</p>
-          </li>
-          <li class="fs-step">
-            <span class="fs-step-num">02</span>
-            <h4>Pay the local way</h4>
-            <p>Pay with bKash, the mobile wallet students already use. The course opens as soon as the payment is confirmed.</p>
-          </li>
-          <li class="fs-step">
-            <span class="fs-step-num">03</span>
-            <h4>Learn at their own pace</h4>
-            <p>Video, PDF and reading lessons, with progress that follows them from phone to laptop. Nothing is lost if access lapses.</p>
-          </li>
-          <li class="fs-step">
-            <span class="fs-step-num">04</span>
-            <h4>Sit real-format exams</h4>
-            <p>Timed practice tests and full IELTS papers. Answers save as they go, so a dropped connection costs nothing.</p>
-          </li>
-          <li class="fs-step">
-            <span class="fs-step-num">05</span>
-            <h4>See how they did</h4>
-            <p>Marks or an IELTS band, with a question-by-question review whenever the teacher allows it.</p>
-          </li>
-        </ol>
-
-        <ol class="fs-steps" id="fs-educators" role="tabpanel" aria-labelledby="fs-tab-educators" hidden>
-          <li class="fs-step">
-            <span class="fs-step-num">01</span>
-            <h4>Build courses</h4>
-            <p>Create and publish courses, put the lessons in order, choose free previews and set the price.</p>
-          </li>
-          <li class="fs-step">
-            <span class="fs-step-num">02</span>
-            <h4>Write exams</h4>
-            <p>Five question styles and complete IELTS papers, checked by previewing exactly what students will see.</p>
-          </li>
-          <li class="fs-step">
-            <span class="fs-step-num">03</span>
-            <h4>Confirm payments</h4>
-            <p>A review queue for bKash payments, with a clock on how long each student has been waiting.</p>
-          </li>
-          <li class="fs-step">
-            <span class="fs-step-num">04</span>
-            <h4>Grade fairly</h4>
-            <p>Automatic marking, a queue for written answers, and a recorded reset when a student genuinely needs another try.</p>
-          </li>
-          <li class="fs-step">
-            <span class="fs-step-num">05</span>
-            <h4>Run the business</h4>
-            <p>Revenue, sales and renewals at a glance, plus announcements and a full record of who changed what.</p>
-          </li>
-        </ol>
-      </div>
-
-      <ul class="fs-stats" aria-label="In numbers">
-        <li class="fs-stat"><strong data-odometer>40</strong><span class="fs-stat-label">question IELTS papers, marked the moment a student submits</span></li>
-        <li class="fs-stat"><strong data-odometer>39</strong><span class="fs-stat-label">screens across the learner and educator sides</span></li>
-        <li class="fs-stat"><strong data-odometer>817</strong><span class="fs-stat-label">automated checks behind every release</span></li>
-        <li class="fs-stat"><strong data-odometer>1</strong><span class="fs-stat-label">person behind the product, design, build and launch</span></li>
-      </ul>
-
-      <div class="fs-next">
-        <span class="fs-next-label">Next on the roadmap</span>
-        <ul>
-          <li>Card payments through a licensed gateway</li>
-          <li>Live classes</li>
-          <li>Completion certificates</li>
-          <li>Leaderboards</li>
-        </ul>
-      </div>
+  <section class="wrap" id="balance">
+    <div class="open">
+      <h2 style="--r:6.19;--r2:3.22;padding-bottom:.17em"><span>Balance</span> <span>Buddy</span></h2>
     </div>
-
-    <h3 class="projects-more">More projects</h3>
-
-    <!-- Filter bar: a segmented control; the sliding block is positioned by project-filters.js -->
-    <div class="filter-container" role="group" aria-label="Filter projects">
-      <span class="filter-ind" aria-hidden="true"></span>
-      <button class="filter-btn active" data-filter="all" aria-pressed="true">All Projects</button>
-      <button class="filter-btn" data-filter="compvision" aria-pressed="false">Computer Vision</button>
-      <button class="filter-btn" data-filter="web" aria-pressed="false">Web Development</button>
-      <button class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
-      <button class="filter-btn" data-filter="ai-ml" aria-pressed="false">AI/ML</button>
-    </div>
-
-    <!-- Helix showcase: on desktop the cards spiral around the starfield
-         column (js/modules/helix-projects.js); on mobile/reduced-motion
-         these wrappers are inert and the classic stacked layout applies -->
-    <div class="helix-scroll" id="helix-scroll">
-      <div class="helix-stage">
-        <div class="helix-axis-glow" aria-hidden="true"></div>
-
-    <!-- ===== FYP CARD ===== -->
-    <div class="project-wrapper fyp-wrapper" data-category="compvision">
-      <img src="images/FYPtopleft.png" class="fyp-flower-image left top" alt="FYP top left view">
-      <img src="images/FYPbottomleft.png" class="fyp-flower-image left bottom" alt="FYP bottom left view">
-      <img src="images/FYPtopright.png" class="fyp-flower-image right top" alt="FYP top right view">
-      <img src="images/FYPbottomright.png" class="fyp-flower-image right bottom" alt="FYP bottom right view">
-      
-      <div class="project-card">
-        <div class="project-header">
-          <div>
-            <h3>From Normals to Mesh</h3>
-            <p class="project-subtitle">
-              Undergraduate Final Year Dissertation · Computer Vision & 3D Geometry
-            </p>
-            <p class="project-date">October 2024 - April 2025</p>
-          </div>
-          <div class="project-badge">Computer Vision</div>
-        </div>
-  
-        <p>
-          Research-grade 3D reconstruction pipeline for generating accurate,
-          watertight vascular surface meshes from contrast-enhanced CT data.
-          The project evaluates how surface normal estimation and orientation
-          strategies influence reconstruction quality using Screened Poisson
-          Surface Reconstruction.
-        </p>
-
-        <!-- Interactive 3D viewer (js/modules/mesh-viewer.js) -->
-        <div class="mesh-viewer" id="fyp-mesh-viewer" aria-label="Interactive 3D vessel reconstruction">
-          <div class="mesh-viewer-caption">Loading 3D viewer…</div>
-        </div>
-
-        <div class="project-highlights">
-          <div class="highlight-item">
-            <span class="highlight-icon">✓</span>
-            <span>Designed and compared two complete reconstruction pipelines under identical conditions</span>
-          </div>
-          <div class="highlight-item">
-            <span class="highlight-icon">✓</span>
-            <span>Processed multiple full-resolution CT volumes with expert-validated segmentations</span>
-          </div>
-          <div class="highlight-item">
-            <span class="highlight-icon">✓</span>
-            <span>Implemented PCA + SDF and Geodesic PCA + MST normal orientation strategies</span>
-          </div>
-          <div class="highlight-item">
-            <span class="highlight-icon">✓</span>
-            <span>Achieved sub-voxel surface accuracy relative to CT voxel resolution</span>
-          </div>
-        </div>
-  
-        <div class="tech-stack">
-          <span class="tech-tag">Python</span>
-          <span class="tech-tag">PyTorch</span>
-          <span class="tech-tag">OpenCV</span>
-          <span class="tech-tag">Open3D</span>
-          <span class="tech-tag">NumPy</span>
-          <span class="tech-tag">PyVista</span>
-        </div>
+    <div class="bb" id="bb-stage">
+      <div class="say"><p class="lead">Watch a budget fill up.</p><p>A light budgeting app for expenses and subscriptions, written in Kotlin to run well on cheap phones as well as new ones.</p></div>
+      <div class="facts"><p>An Android app, <br>October to December 2024<br>Kotlin, Firebase, WorkManager</p><p><button class="link" type="button" data-open="case-budget">The story behind it</button></p></div>
+      <div class="bb-words">
+        <p class="hint">Tap an expense<span>, or drag it onto the phone</span>. One coin is $10.</p>
+        <div id="expenses" role="group" aria-label="Expenses"></div>
+        <div class="bb-row"><button class="btn" type="button" id="bb-next">Next day</button><button class="link" type="button" id="bb-undo">Take the last one out</button><p class="small" id="bb-said" role="status">Streaming renews on 11 December. See what happens the day before. Sample amounts.</p></div>
       </div>
-    </div>  
-
-    <!-- ===== BALANCE BUDDY CARD ===== -->
-    <div class="project-wrapper" data-category="mobile">
-      <img src="images/Balancebuddyleft.png" class="project-image left" alt="Balance Buddy left view">
-      <img src="images/Balancebuddyright.png" class="project-image right" alt="Balance Buddy right view">
-
-      <div class="project-card">
-        <div class="project-header">
-          <div>
-            <h3>Balance Buddy</h3>
-            <p class="project-subtitle">Budget Management Android Application</p>
-            <p class="project-date">October 2024 - December 2024</p>
-          </div>
-          <div class="project-badge mobile">Mobile</div>
-        </div>
-
-        <p>
-          Lightweight Android budgeting application designed for expense tracking,
-          subscription management, and financial insights, with a focus on
-          performance and accessibility in low-resource environments.
-        </p>
-
-        <div class="project-highlights">
-          <div class="highlight-item">
-            <span class="highlight-icon">✓</span>
-            <span>Built using Kotlin following MVVM architecture</span>
-          </div>
-          <div class="highlight-item">
-            <span class="highlight-icon">✓</span>
-            <span>Dashboard overview for expenses, budgets, and recent transactions</span>
-          </div>
-          <div class="highlight-item">
-            <span class="highlight-icon">✓</span>
-            <span>Firebase Authentication and Firestore for secure data handling</span>
-          </div>
-          <div class="highlight-item">
-            <span class="highlight-icon">✓</span>
-            <span>Optimized UI for both low-end and high-end Android devices</span>
-          </div>
-        </div>
-
-        <div class="tech-stack">
-          <span class="tech-tag">Kotlin</span>
-          <span class="tech-tag">MVVM</span>
-          <span class="tech-tag">Firebase</span>
-          <span class="tech-tag">Firestore</span>
-          <span class="tech-tag">Android Studio</span>
-        </div>
+      <div class="phone" id="bb-phone">
+        <div id="bb-toast" role="status" hidden><b>Subscription Expiry</b><span>Your Streaming subscription is expiring in 1 day</span></div>
+        <div class="bb-card"><p><span id="bb-date">9 December</span>. Your spending this month</p><strong id="bb-total"></strong></div>
+        <p class="bb-within" id="bb-left"></p>
+        <div id="bb-bar" aria-hidden="true"><i></i></div>
+        <ul id="jars"></ul>
       </div>
-    </div>
-
-    <!-- ===== SEATRU CARD ===== -->
-    <div class="project-wrapper" data-category="web">
-      <img src="images/SEATRUleft.png" class="project-image left" alt="SEATRU left view">
-      <img src="images/SEATRUright.png" class="project-image right" alt="SEATRU right view">
-
-      <div class="project-card">
-        <div class="project-header">
-          <div>
-            <h3>Crowdfunding & Conservation Web Platform (SEATRU)</h3>
-            <p class="project-subtitle">Full-Stack Web Application · Team Project (4 members)</p>
-            <p class="project-date">November 2023 - March 2024</p>
-          </div>
-          <div class="project-badge web">Web</div>
-        </div>
-
-        <p>
-          Full-stack web platform developed for the Sea Turtle Research Unit (SEATRU), Malaysia,
-          designed to support marine conservation through crowdfunding, public engagement,
-          and transparent tracking of conservation efforts.
-        </p>
-
-        <!-- Stylized turtle-tracking map (css/components/turtle-map.css) -->
-        <div class="turtle-map" aria-label="Turtle tracking map near Redang Island, Terengganu">
-          <svg class="turtle-map-svg" viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img">
-            <!-- sea grid -->
-            <g class="tm-grid">
-              <line x1="0" y1="46" x2="400" y2="46"/>
-              <line x1="0" y1="92" x2="400" y2="92"/>
-              <line x1="0" y1="138" x2="400" y2="138"/>
-              <line x1="0" y1="184" x2="400" y2="184"/>
-              <line x1="80" y1="0" x2="80" y2="230"/>
-              <line x1="160" y1="0" x2="160" y2="230"/>
-              <line x1="240" y1="0" x2="240" y2="230"/>
-              <line x1="320" y1="0" x2="320" y2="230"/>
-            </g>
-
-            <!-- Terengganu coast (land on the west) -->
-            <path class="tm-land" d="M0,0 L150,0 C140,34 162,54 138,80 C120,104 150,120 132,150 C116,176 140,196 122,230 L0,230 Z"/>
-
-            <!-- Redang Island offshore -->
-            <path class="tm-island" d="M244,74 C250,64 272,64 276,78 C281,91 264,100 251,96 C241,93 238,84 244,74 Z"/>
-            <text class="tm-label" x="248" y="112">Redang</text>
-
-            <!-- turtle travel track: nesting beach → open sea -->
-            <path class="tm-track" d="M140,152 C185,168 205,150 220,166 C245,150 250,132 262,138 C280,120 288,108 292,96"/>
-
-            <!-- turtle pings -->
-            <g class="tm-ping t1" transform="translate(220,166)">
-              <circle class="ring" cx="0" cy="0" r="7"/>
-              <circle class="ring delay" cx="0" cy="0" r="7"/>
-              <circle class="dot" cx="0" cy="0" r="3"/>
-            </g>
-            <g class="tm-ping t2" transform="translate(262,138)">
-              <circle class="ring" cx="0" cy="0" r="7"/>
-              <circle class="ring delay" cx="0" cy="0" r="7"/>
-              <circle class="dot" cx="0" cy="0" r="3"/>
-            </g>
-            <g class="tm-ping t3" transform="translate(292,96)">
-              <circle class="ring" cx="0" cy="0" r="7"/>
-              <circle class="ring delay" cx="0" cy="0" r="7"/>
-              <circle class="dot" cx="0" cy="0" r="3"/>
-            </g>
-
-            <!-- coordinate readouts -->
-            <text class="tm-coord" x="228" y="164">5.78°N 103.01°E</text>
-            <text class="tm-coord" x="270" y="136">5.81°N 103.06°E</text>
-
-            <!-- header + legend -->
-            <text class="tm-title" x="12" y="20">SEATRU · LIVE TRACKING</text>
-            <circle class="tm-legend-dot" cx="16" cy="214" r="3"/>
-            <text class="tm-label" x="24" y="217">Tagged turtle</text>
-          </svg>
-        </div>
-        <p class="demo-note">Illustration only — not live tracking data.</p>
-
-        <div class="project-highlights">
-          <div class="highlight-item">
-            <span class="highlight-icon">✓</span>
-            <span>Crowdfunding and donation system with authentication and anonymous donor support</span>
-          </div>
-          <div class="highlight-item">
-            <span class="highlight-icon">✓</span>
-            <span>Interactive turtle tracking using real-world satellite coordinates on maps</span>
-          </div>
-          <div class="highlight-item">
-            <span class="highlight-icon">✓</span>
-            <span>Environmental data visualization for turtle nests (temperature & humidity)</span>
-          </div>
-          <div class="highlight-item">
-            <span class="highlight-icon">✓</span>
-            <span>Role-based access control separating admin and public user functionality</span>
-          </div>
-        </div>
-
-        <div class="tech-stack">
-          <span class="tech-tag">React.js</span>
-          <span class="tech-tag">Laravel</span>
-          <span class="tech-tag">MySQL</span>
-          <span class="tech-tag">REST APIs</span>
-          <span class="tech-tag">Leaflet.js</span>
-          <span class="tech-tag">Git</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===== Web Crawler Card ===== -->
-    <div class="project-wrapper" data-category="ai-ml">
-      <img src="images/Webcrawlerleft.png" class="project-image left" alt="Web crawler left view">
-      <img src="images/Webcrawlerright.png" class="project-image right" alt="Web crawler right view">
-      
-      <div class="project-card">
-        <div class="project-header">
-          <div>
-            <h3>Intelligent Budgeted Web Crawler</h3>
-            <p class="project-subtitle">Active Embedding-Based Adaptation · AI Systems Project</p>
-            <p class="project-date">February 2025 - April 2025</p>
-          </div>
-          <div class="project-badge">AI/ML</div>
-        </div>
-
-        <p>
-          An AI-powered web crawler that seeks out the most relevant pages on a topic while
-          staying within a fixed budget of pages to visit. Rather than blindly following every
-          link, it uses Sentence-BERT language embeddings to judge how relevant each page and
-          link is, prioritizes the most promising ones, and keeps learning as it crawls to
-          sharpen its judgment. Across 25 test runs it averaged <strong data-odometer>95%</strong> precision,
-          consistently outperforming standard breadth-first and keyword-based crawlers.
-        </p>
-
-        <div class="tech-stack">
-          <span class="tech-tag">Python</span>
-          <span class="tech-tag">Sentence-BERT</span>
-          <span class="tech-tag">Transformers</span>
-          <span class="tech-tag">Intelligent Agents</span>
-        </div>
-
-        <!-- Interactive crawl-race demo (js/modules/crawler-demo.js) -->
-        <div class="crawler-demo" id="crawler-demo" aria-label="Interactive web crawler demonstration"></div>
-      </div>
-    </div>
-
-      </div><!-- /.helix-stage -->
-    </div><!-- /.helix-scroll -->
-  </section>
-
-  <!-- ===== CONTACT ===== -->
-  <section id="contact" class="contact-section">
-    <header class="section-head">
-      <span class="section-path" data-scramble aria-hidden="true">~/contact</span>
-      <h2 data-split>Let's Connect</h2>
-      <span class="section-rule" aria-hidden="true"></span>
-    </header>
-    <p class="contact-intro">
-      Interested in collaboration or have a project in mind? Feel free to reach out!
-    </p>
-    
-    <!-- Contact Form -->
-    <form 
-      action="https://formspree.io/f/xlgbzwpz" 
-      method="POST"
-      class="contact-form"
-      id="contact-form"
-    >
-      <!-- Honeypot field (hidden from users, catches bots) -->
-      <input type="text" name="_gotcha" class="honeypot-field" tabindex="-1" autocomplete="off">
-      
-      <div class="form-group">
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" required placeholder="Your Name">
-      </div>
-      
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
-      </div>
-      
-      <div class="form-group">
-        <label for="message">Message</label>
-        <textarea id="message" name="message" rows="5" required placeholder="Your message here..."></textarea>
-      </div>
-      
-      <button type="submit" class="btn btn-primary submit-btn" id="submit-btn">Send Message</button>
-    </form>
-    
-    <!-- Social Links -->
-    <div class="contact-divider">
-      <span>Or connect via</span>
-    </div>
-    
-    <div class="contact-links">
-      <a href="mailto:asif.ahamed3720@gmail.com" class="contact-link">
-        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-        </svg>
-        <span>Email</span>
-      </a>
-      <a href="https://github.com/Asifahamed3720" class="contact-link" target="_blank">
-        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-        </svg>
-        <span>GitHub</span>
-      </a>
-      <a href="https://www.linkedin.com/in/asif-ahamed-709279379" class="contact-link" target="_blank">
-        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-        </svg>
-        <span>LinkedIn</span>
-      </a>
+      <canvas id="bb-coins" aria-hidden="true"></canvas>
     </div>
   </section>
 
-  <!-- ===== SCROLL TO TOP ===== -->
-  <button id="scroll-to-top" class="scroll-to-top" aria-label="Scroll to top">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polyline points="18 15 12 9 6 15"></polyline>
-    </svg>
-  </button>
+  <section class="wrap" id="path">
+    <div id="sentence" role="status">
+      <p>I've built things with</p>
+      <h2 id="skill-word">Python</h2>
+      <p id="skill-where"></p>
+    </div>
+    <div id="skill-list" role="group" aria-label="Skills"></div>
+    <dl id="lines">
+      <div><dt>Klaviyo Developer, Artic Maze</dt><dd>June 2026 to now</dd><dd class="what">I build complex Klaviyo flows around what each client's store needs, and help add features to online stores and landing pages.</dd></div>
+      <div><dt>BSc (Hons) Computer Science with AI, 2:1, University of Nottingham Malaysia</dt><dd>2021 to June 2025</dd></div>
+      <div><dt>English, Bengali, Hindi</dt><dd>Spoken</dd></div>
+    </dl>
+  </section>
 
-  <!-- ===== LIGHTBOX ===== -->
-  <div id="lightbox" class="lightbox">
-    <span class="lightbox-close">&times;</span>
-    <img id="lightbox-img" class="lightbox-content" alt="">
+  <section id="me">
+    <div class="bye">
+      <p class="last"><span>You've played with mine.</span> <span>What are you building?</span></p>
+      <p>I'm open to AI and full-stack work, remote included. A rough idea is enough to start with.</p>
+      <p id="clock"></p>
+    </div>
+    <ul id="ways">
+      <li><a href="mailto:asif.ahamed3720@gmail.com"><span>Email</span><b>asif.ahamed3720@gmail.com</b></a><button type="button" class="link" id="copy" value="asif.ahamed3720@gmail.com" aria-live="polite">Copy</button></li>
+      <li><a href="Files/Asif_Ahamed_Siddique_resume.pdf" target="_blank" rel="noopener"><span>CV</span><b>PDF</b></a></li>
+      <li><a href="https://github.com/AsifAhamed3720" target="_blank" rel="noopener"><span>GitHub</span><b>AsifAhamed3720</b></a></li>
+      <li><a href="https://www.linkedin.com/in/asif-ahamed-709279379" target="_blank" rel="noopener"><span>LinkedIn</span><b>Asif Ahamed</b></a></li>
+    </ul>
+    <p class="credits">The vessel is the surface my dissertation code produced from the public 3D-IRCADb-01 liver CT set. The crawler's pages come from NOAA Fisheries, a US government site.</p>
+    <h2 id="me-name">Asif Ahamed Siddique</h2>
+  </section>
+</main>
+
+<dialog id="short" aria-labelledby="short-h">
+  <button type="button" class="close" data-close aria-label="Close">×</button>
+  <h2 id="short-h">Asif Ahamed Siddique</h2>
+  <p>Klaviyo Developer at Artic Maze since June 2026, building complex flows for clients' stores, plus features for online stores and landing pages. BSc (Hons) Computer Science with Artificial Intelligence, Upper Second Class (2:1), University of Nottingham Malaysia, 2021 to 2025. Based in Chattogram, Bangladesh, open to remote work.</p>
+  <p class="go"><a class="btn" href="mailto:asif.ahamed3720@gmail.com">Email me</a><a class="btn quiet" href="Files/Asif_Ahamed_Siddique_resume.pdf" target="_blank" rel="noopener">CV</a><a class="btn quiet" href="https://github.com/AsifAhamed3720" target="_blank" rel="noopener">GitHub</a><a class="btn quiet" href="https://www.linkedin.com/in/asif-ahamed-709279379" target="_blank" rel="noopener">LinkedIn</a></p>
+  <div class="rows">
+    <article><h3><a href="#ssb" data-close>Smart Student Blueprint</a></h3><p>An edtech platform I built alone and run with my co-founder: courses, bKash payments, IELTS exams and speaking practice.</p><p class="got">2,139 automated tests in its release checks</p><p class="with">Next.js, TypeScript, FastAPI, PostgreSQL</p></article>
+    <article><h3><a href="#scan" data-close>From Normals to Mesh</a></h3><p>My dissertation, done alone: turning marked CT scans of liver vessels into 3D surfaces.</p><p class="got">0.1 mm average gap between the surface and the scan's points</p><p class="with">Python, Open3D, SimpleITK, SciPy</p></article>
+    <article><h3><a href="#race" data-close>Budgeted web crawler</a></h3><p>A crawler that picks its next link by meaning. Built as a pair, then rewritten by me.</p><p class="got">38 of 40 pages on topic; breadth-first found 4</p><p class="with">Python, Sentence-BERT, PyTorch, asyncio</p></article>
+    <article><h3><a href="#seatru" data-close>SEATRU</a></h3><p>A team website for a sea turtle research unit. I worked on the admin side and the tag data import.</p><p class="got">Repeated files never double a turtle's route</p><p class="with">Laravel, PHP, MySQL, React</p></article>
+    <article><h3><a href="#balance" data-close>Balance Buddy</a></h3><p>An Android budgeting app I built alone, with a daily check on subscriptions.</p><p class="got">Warns you before a subscription renews</p><p class="with">Kotlin, Firebase, WorkManager</p></article>
   </div>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="main-footer">
-    <div class="footer-content">
-      <div class="footer-section">
-        <h3 class="footer-brand">
-          <svg class="brand-mark" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false">
-            <g class="bm-edges" fill="none" stroke-linecap="round">
-              <path d="M16 7 L8 25"/><path d="M16 7 L24 25"/><path d="M11 18 L21 18"/>
-            </g>
-            <g class="bm-nodes">
-              <circle cx="16" cy="7" r="3"/><circle cx="8" cy="25" r="2.4"/><circle cx="24" cy="25" r="2.4"/>
-              <circle cx="11" cy="18" r="2"/><circle cx="21" cy="18" r="2"/>
-            </g>
-          </svg>
-          Asif Ahamed Siddique
-        </h3>
-        <p>AI & ML Engineer passionate about building intelligent systems</p>
-      </div>
-      <div class="footer-section">
-        <h4>Quick Links</h4>
-        <div class="footer-links">
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </div>
-      <div class="footer-section">
-        <h4>Connect</h4>
-        <div class="footer-socials">
-          <a href="mailto:asif.ahamed3720@gmail.com" aria-label="Email">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-            </svg>
-          </a>
-          <a href="https://github.com/Asifahamed3720" target="_blank" aria-label="GitHub">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-            </svg>
-          </a>
-          <a href="https://www.linkedin.com/in/asif-ahamed-709279379" target="_blank" aria-label="LinkedIn">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Main JavaScript (ES6 modules) -->
-  <script type="module" src="js/main.js"></script>
-
+</dialog>
+<dialog class="case" id="case-exam" aria-labelledby="case-exam-h">
+  <button type="button" class="close" data-close aria-label="Close">×</button>
+  <p class="project">Smart Student Blueprint</p>
+  <h2 id="case-exam-h">Help that reaches every examinee</h2>
+  <h3>Why I built it</h3><p>I wanted an accessible platform where examinees all over Bangladesh could get proper help on their way to higher education.</p>
+  <h3>My part</h3><p>I designed and built all of it. I run it with my co-founder, who teaches the one-to-one Speaking calls. It has been live since May 2026.</p>
+  <h3>What a student finds there</h3><p>Courses with video, PDF and reading lessons. Timed IELTS papers for Reading, Listening and Writing. Essays marked by a person. Speaking practice on a call. Planners they can copy into their own Notion.</p>
+  <h3>The choices I made for them</h3><p>Payment is by bKash, the mobile wallet students already have, and a person checks each one. A Listening recording plays once, because that's how the real test works. Every answer in an exam is also kept on the student's own device, so a power cut doesn't take it.</p>
+  <h3>Where it stands</h3><p>It's live at smartstudentbp.com, with 2,139 automated tests in its release checks.</p>
+  <p><a class="link" href="https://smartstudentbp.com/" target="_blank" rel="noopener">Visit smartstudentbp.com</a></p>
+</dialog>
+<dialog class="case" id="case-vessel" aria-labelledby="case-vessel-h">
+  <button type="button" class="close" data-close aria-label="Close">×</button>
+  <p class="project">From Normals to Mesh</p>
+  <h2 id="case-vessel-h">3D liver vessels from CT scans</h2>
+  <h3>What I did</h3><p>I turned CT scans of the liver's blood vessels into 3D surface models. It was my final-year dissertation, done alone. To build a clean surface, a computer has to know which way is out at every point, so I wrote two ways to work that out. One checks the scan itself. The other passes the answer on from point to point. I measured the surfaces from both against a reference made straight from the scan.</p>
+  <h3>How it works</h3><p>The program reads the marked slices and finds the edge of the vessels. It places points along that edge, with extra ones on thin branches, and gives each point a direction. Then it builds one closed surface of triangles around them and tidies it.</p>
+  <h3>What I used</h3><p>Python throughout. SimpleITK reads the scans, and SciPy and scikit-image prepare them. Open3D builds the surface, with a method called screened Poisson reconstruction. I used trimesh and MeshLab to measure and inspect the results. The scans come from 3D-IRCADb-01, a public set from 20 patients.</p>
+  <p><a class="link" href="https://github.com/AsifAhamed3720/3d-reconstruction-of-blood-vessels-of--liver" target="_blank" rel="noopener">See the code on GitHub</a></p>
+</dialog>
+<dialog class="case" id="case-crawler" aria-labelledby="case-crawler-h">
+  <button type="button" class="close" data-close aria-label="Close">×</button>
+  <p class="project">Budgeted web crawler</p>
+  <h2 id="case-crawler-h">The score that was too good</h2>
+  <h3>The problem</h3><p>Nobody can read the whole web, so a crawler has to choose. Given a topic and a limited number of pages, which links are worth opening?</p>
+  <h3>My part</h3><p>The first version was a university project for two, in spring 2025. I rewrote it alone in November 2026.</p>
+  <h3>What went wrong</h3><p>Our first version reported 95% precision. When I went back to the code, I saw that our measure was too easy: a page counted as relevant if its similarity to the topic was anything above zero, which nearly every page is. It also never followed a link. It only read the search results it was given.</p>
+  <h3>The choice I made</h3><p>I rewrote it to follow links, best first, to respect each site's rules and to wait a second between requests. I also dropped the recall figure. You can't know what share of the web's relevant pages you found when nobody has the full list.</p>
+  <h3>What came of it</h3><p>For this page I raced it against breadth-first on a real site and judged both with a plain word count. After 40 visits it had 38 pages about sea turtles, against 4. That's one site and one run per topic, so it's a demonstration and not a benchmark.</p>
+  
+</dialog>
+<dialog class="case" id="case-seatru" aria-labelledby="case-seatru-h">
+  <button type="button" class="close" data-close aria-label="Close">×</button>
+  <p class="project">SEATRU</p>
+  <h2 id="case-seatru-h">Import it twice, store it once</h2>
+  <h3>The problem</h3><p>Researchers get turtle positions as spreadsheets. The same rows can turn up again in the next file, and a doubled position makes a doubled route.</p>
+  <h3>My part</h3><p>We were a team of four. I worked on the admin side, and wrote the import that reads the spreadsheet and stores each position. Teammates built the public map and the donation page.</p>
+  <h3>The choice I made</h3><p>Before storing a row, the import checks whether that turtle already has a position at the same place. It's simple, and easy to follow for whoever maintains it next.</p>
+  <h3>What I'd change</h3><p>It asks the database once for every row, which gets slow with a long file. I'd let the database refuse duplicates itself and send the rows in one go. I'd also include the time in the check, because a turtle can come back to the same place.</p>
+  
+</dialog>
+<dialog class="case" id="case-budget" aria-labelledby="case-budget-h">
+  <button type="button" class="close" data-close aria-label="Close">×</button>
+  <p class="project">Balance Buddy</p>
+  <h2 id="case-budget-h">Speaking up before the money goes</h2>
+  <h3>The problem</h3><p>Subscriptions are easy to forget until they're charged. A budgeting app is only useful if it tells you before that happens.</p>
+  <h3>My part</h3><p>All of it, as a university project in late 2024.</p>
+  <h3>The choice I made</h3><p>The check runs once a day in the background, so the warning doesn't depend on opening the app. About a week before finishing, I also rebuilt the whole project around clear layers for screens, logic and data. That was risky so late, but it let me test each screen on its own.</p>
+  <h3>What I'd change</h3><p>Renewal dates are stored as a day and a month, with no year. So on 31 December, a subscription renewing on 1 January looks like it was a year ago, and the warning never comes. I found that when I reread the code for this page. Storing the full date fixes it.</p>
+  
+</dialog>
+<noscript><p class="nojs">The scenes need JavaScript. The text above says what each one shows.</p></noscript>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
