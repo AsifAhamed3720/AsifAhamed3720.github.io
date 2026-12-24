@@ -45,7 +45,7 @@ Files/            My CV
 
 ## When things aren't ideal
 
-- **No WebGL2:** the page switches to still pictures and 2D drawings, and everything stays readable.
+- **No WebGL2, or no graphics chip to run it:** the page switches to still pictures and 2D drawings, and everything stays readable.
 - **Reduced motion:** things change in place instead of moving.
 - **Slow devices:** the words come first and the 3D loads after them. Phones get fewer points, and any device that struggles drops to fewer still.
 

@@ -289,8 +289,13 @@ void main() {
 
 // ── The scene ────────────────────────────────────────────────────────────────
 export function createScene(canvas, { pages, pageCount, small, still }) {
-  const gl = canvas.getContext("webgl2", { alpha: false, antialias: true, powerPreference: "high-performance" });
+  // With no graphics chip the browser would draw this on the processor and keep it fully busy,
+  // so it is told to refuse, and the page shows its stills instead (goFlat in app.js).
+  const gl = canvas.getContext("webgl2", { alpha: false, antialias: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });
   if (!gl) return null;
+  // Some browsers say yes all the same (a remote desktop on Windows, for one), so look at what is drawing.
+  const named = gl.getExtension("WEBGL_debug_renderer_info");
+  if (/swiftshader|basic render|llvmpipe|softpipe|software/i.test(gl.getParameter(named ? named.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) return null;
 
   const program = (vs, fs) => {
     const p = gl.createProgram();
