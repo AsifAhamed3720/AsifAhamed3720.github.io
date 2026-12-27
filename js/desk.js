@@ -4,7 +4,7 @@
 // calls and the band. The steps, words and tables are the platform's own; the
 // course, the prices and the people are made up. The lamp can go out.
 import { createExam } from "./exam.js";
-import { roomPictures, THINGS } from "./room.js";
+import { THINGS } from "./room.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const NAMES = { join: "Join", lessons: "Lessons", listening: "Listening", exam: "Exam", writing: "Writing", speaking: "Speaking", results: "Results" };
@@ -30,7 +30,7 @@ const SCORES = [["Task response", 7], ["Coherence and cohesion", 6], ["Lexical r
 
 export function createDesk({ still }) {
   const exam = createExam(), room = $("#room"), device = $("#device"), power = $("#power"), say = $("#desk-say"), shine = $("#shine"), things = $("#things");
-  let open = "", dark = false, lamp = 1, painted = 0;
+  let open = "", dark = false, lamp = 1;
 
   things.innerHTML = Object.entries(THINGS).map(([k, [l, t, r, b]]) => `<button type="button" value="${k}" aria-pressed="false" style="left:${l * 100}%;top:${t * 100}%;width:${(r - l) * 100}%;height:${(b - t) * 100}%"><span>${NAMES[k]}</span></button>`).join("");
 
@@ -127,17 +127,10 @@ export function createDesk({ still }) {
     say.textContent = dark ? "Load-shedding: the lights and the internet are gone, but nothing on the phone is lost." : SAY[open];
   });
 
-  function paint() {
-    const size = Math.min(2, (room.clientWidth * Math.min(devicePixelRatio || 1, 2)) / 800);
-    if (!room.clientWidth || Math.abs(size - painted) < 0.12) return;
-    painted = size;
-    roomPictures(size).forEach((c, i) => { c.className = i ? "out" : "lit"; c.setAttribute("aria-hidden", "true"); $(`.${c.className}`, room)?.remove(); room.prepend(c); });
-  }
-  (document.fonts?.load("700 50px 'Cormorant Garamond'", "7.5") || Promise.resolve()).then(paint, paint);
   choose("exam");
 
   return {
-    el: room, parts: [room, $(".hand")], paint,
+    el: room, parts: [room, $(".hand")],
     /** How much of the lamp is left, 1 to 0: the page around the room dims with it. */
     get lamp() { return lamp; },
     tick(dt) { const to = dark ? 0 : 1; lamp = still || Math.abs(to - lamp) < 0.004 ? to : lamp + (to - lamp) * (1 - Math.exp(-dt * 6)); },

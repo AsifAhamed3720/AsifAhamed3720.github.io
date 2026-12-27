@@ -40,7 +40,7 @@ js/mesh.js, layers.js, vessel-*.js, ct-layers.js   From Normals to Mesh
 js/race.js, web.js, web-data.js               Web crawler
 js/sea.js, beach.js, turtle.js, swim.js       SEATRU
 js/budget.js                                  Balance Buddy
-fonts/, images/   Cormorant Garamond, the stills and the share picture
+fonts/, images/   Cormorant Garamond, the desk, the stills and the share picture
 Files/            My CV
 ```
 
@@ -52,6 +52,7 @@ Files/            My CV
 
 ## Where the data comes from
 
+- The student's desk is a 3D scene rendered in Blender, once with the lamp on and once with the power out. The lamp, plant, books, tea set, stationery and wood come from [Poly Haven](https://polyhaven.com), free to use (CC0).
 - The vessel comes from my dissertation code, in a corrected run from 2026, on a scan from the public 3D-IRCADb-01 set (IRCAD, France).
 - The crawl race was recorded on [fisheries.noaa.gov](https://www.fisheries.noaa.gov) in December 2026: 40 visits for each crawler, one run per topic. It's a demonstration, not a benchmark.
 - The turtle, her route, the nests and the budget amounts are made up, and the page says so.

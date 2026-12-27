@@ -83,7 +83,9 @@
     </div>
 
     <div class="home">
-      <div id="room">
+      <div id="room" data-points="images/desk-points.webp">
+        <img class="lit" src="images/desk-lit-1080.webp" srcset="images/desk-lit-1080.webp 1080w, images/desk-lit.webp 1800w" sizes="(max-width: 1000px) min(100vw - 32px, 680px), min(66vw, 104svh)" width="1800" height="1350" alt="" loading="lazy" decoding="async">
+        <img class="out" src="images/desk-out-1080.webp" srcset="images/desk-out-1080.webp 1080w, images/desk-out.webp 1800w" sizes="(max-width: 1000px) min(100vw - 32px, 680px), min(66vw, 104svh)" width="1800" height="1350" alt="" loading="lazy" decoding="async">
         <i id="shine"></i><i class="steam"></i>
         <div id="things" role="group" aria-label="Things on the desk"></div>
         <button type="button" class="btn" id="power">Power cut</button>
@@ -260,7 +262,7 @@
       <li><a href="https://github.com/AsifAhamed3720" target="_blank" rel="noopener"><span>GitHub</span><b>AsifAhamed3720</b></a></li>
       <li><a href="https://www.linkedin.com/in/asif-ahamed-709279379" target="_blank" rel="noopener"><span>LinkedIn</span><b>Asif Ahamed</b></a></li>
     </ul>
-    <p class="credits">The vessel is the surface my dissertation code produced from the public 3D-IRCADb-01 liver CT set. The crawler's pages come from NOAA Fisheries, a US government site.</p>
+    <p class="credits">The vessel is the surface my dissertation code produced from the public 3D-IRCADb-01 liver CT set. The crawler's pages come from NOAA Fisheries, a US government site. The desk was rendered in Blender, with free models from Poly Haven.</p>
     <h2 id="me-name">Asif Ahamed Siddique</h2>
   </section>
 </main>
@@ -296,7 +298,18 @@
   <h3>Why I built it</h3><p>I wanted an accessible platform where examinees all over Bangladesh could get proper help on their way to higher education.</p>
   <h3>My part</h3><p>I designed and built all of it. I run it with my co-founder, who teaches the one-to-one Speaking calls. It has been live since May 2026.</p>
   <h3>What a student finds there</h3><p>Courses with video, PDF and reading lessons. Timed IELTS papers for Reading, Listening and Writing. Essays marked by a person. Speaking practice on a call. Planners they can copy into their own Notion.</p>
-  <h3>The choices I made for them</h3><p>Payment is by bKash, the mobile wallet students already have, and a person checks each one. A Listening recording plays once, because that's how the real test works. Every answer in an exam is also kept on the student's own device, so a power cut doesn't take it.</p>
+  <h3>The choices I made</h3>
+  <dl class="stack">
+    <div><dt>Next.js, TypeScript</dt><dd>The website itself. Public pages are built on the server, so they open quickly and Google can read them.</dd></div>
+    <div><dt>Tailwind CSS</dt><dd>How every page looks, in light and dark.</dd></div>
+    <div><dt>FastAPI, Python</dt><dd>The server behind it: accounts, courses, payments, the exam clock, and marking Reading and Listening.</dd></div>
+    <div><dt>PostgreSQL</dt><dd>Everything that has to be kept: accounts, payments, answers and results.</dd></div>
+    <div><dt>Cloudflare R2</dt><dd>Lesson videos, PDFs and Listening recordings, sent straight to the student through links that expire.</dd></div>
+    <div><dt>bKash</dt><dd>Payments, because students already have it. A person checks each one.</dd></div>
+    <div><dt>Railway</dt><dd>Runs the website, the server and the database.</dd></div>
+    <div><dt>GitHub Actions</dt><dd>Tests every change with pytest, Vitest and Playwright.</dd></div>
+  </dl>
+  <p>A Listening recording plays once, because that's how the real test works. Every answer is saved on the server and kept in the student's browser too, so a power cut doesn't take it.</p>
   <h3>Where it stands</h3><p>It's live at smartstudentbp.com, with 2,139 automated tests in its release checks.</p>
   <p><a class="link" href="https://smartstudentbp.com/" target="_blank" rel="noopener">Visit smartstudentbp.com</a></p>
 </dialog>
@@ -306,7 +319,17 @@
   <h2 id="case-vessel-h">3D liver vessels from CT scans</h2>
   <h3>What I did</h3><p>I turned CT scans of the liver's blood vessels into 3D surface models. It was my final-year dissertation, done alone. To build a clean surface, a computer has to know which way is out at every point, so I wrote two ways to work that out. One checks the scan itself. The other passes the answer on from point to point. I measured the surfaces from both against a reference made straight from the scan.</p>
   <h3>How it works</h3><p>The program reads the marked slices and finds the edge of the vessels. It places points along that edge, with extra ones on thin branches, and gives each point a direction. Then it builds one closed surface of triangles around them and tidies it.</p>
-  <h3>What I used</h3><p>Python throughout. SimpleITK reads the scans, and SciPy and scikit-image prepare them. Open3D builds the surface, with a method called screened Poisson reconstruction. I used trimesh and MeshLab to measure and inspect the results. The scans come from 3D-IRCADb-01, a public set from 20 patients.</p>
+  <h3>What I used</h3>
+  <dl class="stack">
+    <div><dt>Python</dt><dd>The whole pipeline, from the scan to the finished surface.</dd></div>
+    <div><dt>SimpleITK</dt><dd>Reads the CT slices and evens out their spacing.</dd></div>
+    <div><dt>scikit-image</dt><dd>Picks out the thin branches, and makes the reference surface straight from the scan.</dd></div>
+    <div><dt>SciPy</dt><dd>Finds the vessels' edge, and each point's nearest neighbours.</dd></div>
+    <div><dt>NetworkX</dt><dd>Links the points, so a direction can be passed from one to the next.</dd></div>
+    <div><dt>Open3D</dt><dd>Builds the closed surface, with a method called screened Poisson reconstruction.</dd></div>
+    <div><dt>trimesh, MeshLab</dt><dd>Measuring and inspecting the results.</dd></div>
+    <div><dt>3D-IRCADb-01</dt><dd>The scans: a public set from 20 patients.</dd></div>
+  </dl>
   <p><a class="link" href="https://github.com/AsifAhamed3720/3d-reconstruction-of-blood-vessels-of--liver" target="_blank" rel="noopener">See the code on GitHub</a></p>
 </dialog>
 <dialog class="case" id="case-crawler" aria-labelledby="case-crawler-h">
@@ -314,9 +337,16 @@
   <p class="project">Budgeted web crawler</p>
   <h2 id="case-crawler-h">The score that was too good</h2>
   <h3>The problem</h3><p>Nobody can read the whole web, so a crawler has to choose. Given a topic and a limited number of pages, which links are worth opening?</p>
-  <h3>My part</h3><p>The first version was a university project for two, in spring 2025. I rewrote it alone in November 2026.</p>
-  <h3>What went wrong</h3><p>Our first version reported 95% precision. When I went back to the code, I saw that our measure was too easy: a page counted as relevant if its similarity to the topic was anything above zero, which nearly every page is. It also never followed a link. It only read the search results it was given.</p>
-  <h3>The choice I made</h3><p>I rewrote it to follow links, best first, to respect each site's rules and to wait a second between requests. I also dropped the recall figure. You can't know what share of the web's relevant pages you found when nobody has the full list.</p>
+  <h3>My part</h3><p>Two of us built the first version at university in spring 2025, and it reported 95% precision. That score was too easy: nearly any page counted as relevant, and it never followed a link. In November 2026 I rewrote it alone, to follow the best links first, respect each site's rules and wait between requests.</p>
+  <h3>What I used</h3>
+  <dl class="stack">
+    <div><dt>Python, asyncio</dt><dd>Downloads several pages at once, with aiohttp, while still waiting between requests to the same site.</dd></div>
+    <div><dt>Sentence-BERT</dt><dd>Compares meanings: how close a link or a page is to the topic.</dd></div>
+    <div><dt>PyTorch</dt><dd>Runs the language models, and trains the relevance one further on pages marked by hand.</dd></div>
+    <div><dt>BART, DistilBERT</dt><dd>Sum up each page, and look for an answer when the topic is a question.</dd></div>
+    <div><dt>Beautiful Soup</dt><dd>Pulls the text and the links out of each page.</dd></div>
+    <div><dt>pandas, Matplotlib</dt><dd>Record and plot every run.</dd></div>
+  </dl>
   <h3>What came of it</h3><p>For this page I raced it against breadth-first on a real site and judged both with a plain word count. After 40 visits it had 38 pages about sea turtles, against 4. That's one site and one run per topic, so it's a demonstration and not a benchmark.</p>
   
 </dialog>
@@ -325,18 +355,35 @@
   <p class="project">SEATRU</p>
   <h2 id="case-seatru-h">Import it twice, store it once</h2>
   <h3>The problem</h3><p>Researchers get turtle positions as spreadsheets. The same rows can turn up again in the next file, and a doubled position makes a doubled route.</p>
-  <h3>My part</h3><p>We were a team of four. I worked on the admin side, and wrote the import that reads the spreadsheet and stores each position. Teammates built the public map and the donation page.</p>
-  <h3>The choice I made</h3><p>Before storing a row, the import checks whether that turtle already has a position at the same place. It's simple, and easy to follow for whoever maintains it next.</p>
-  <h3>What I'd change</h3><p>It asks the database once for every row, which gets slow with a long file. I'd let the database refuse duplicates itself and send the rows in one go. I'd also include the time in the check, because a turtle can come back to the same place.</p>
+  <h3>My part</h3><p>We were a team of four. I worked on the admin side, helped with the Laravel routes that connect it to the public site, and wrote the import that reads the spreadsheets. Before storing a row, it checks whether that turtle already has a position at the same place. Teammates built the public map and the donation page.</p>
+  <h3>What we used</h3>
+  <dl class="stack">
+    <div><dt>Laravel, PHP</dt><dd>The admin pages, and the routes that send data to the public site.</dd></div>
+    <div><dt>PhpSpreadsheet</dt><dd>Reads the researchers' Excel files in my import.</dd></div>
+    <div><dt>MySQL</dt><dd>Stores the turtles, their positions, the articles and the accounts.</dd></div>
+    <div><dt>React</dt><dd>The public site, with the pages my teammates built.</dd></div>
+    <div><dt>Leaflet</dt><dd>Draws the turtles' routes on the public map.</dd></div>
+    <div><dt>Chart.js</dt><dd>Draws the temperature and humidity of the nests.</dd></div>
+  </dl>
+  <h3>What I'd change</h3><p>The import asks the database once for every row, which gets slow with a long file. I'd let the database refuse duplicates itself and send the rows in one go. I'd also include the time in the check, because a turtle can come back to the same place.</p>
   
 </dialog>
 <dialog class="case" id="case-budget" aria-labelledby="case-budget-h">
   <button type="button" class="close" data-close aria-label="Close">×</button>
   <p class="project">Balance Buddy</p>
   <h2 id="case-budget-h">Speaking up before the money goes</h2>
-  <h3>The problem</h3><p>Subscriptions are easy to forget until they're charged. A budgeting app is only useful if it tells you before that happens.</p>
+  <h3>The problem</h3><p>Many budgeting apps lean on a connection to your bank, and those are limited in places like Bangladesh. I wanted an app people there could use without one. Subscriptions are also easy to forget until they're charged, so it had to warn you before that happens.</p>
   <h3>My part</h3><p>All of it, as a university project in late 2024.</p>
   <h3>The choice I made</h3><p>The check runs once a day in the background, so the warning doesn't depend on opening the app. About a week before finishing, I also rebuilt the whole project around clear layers for screens, logic and data. That was risky so late, but it let me test each screen on its own.</p>
+  <h3>What I used</h3>
+  <dl class="stack">
+    <div><dt>Kotlin</dt><dd>The whole app.</dd></div>
+    <div><dt>Firebase Auth</dt><dd>Signing up and signing in.</dd></div>
+    <div><dt>Cloud Firestore</dt><dd>Keeps each person's income, expenses and subscriptions under their own account.</dd></div>
+    <div><dt>WorkManager</dt><dd>Runs the daily subscription check, even when the app is closed.</dd></div>
+    <div><dt>MPAndroidChart</dt><dd>Draws the spending chart.</dd></div>
+    <div><dt>Espresso</dt><dd>Tests the screens.</dd></div>
+  </dl>
   <h3>What I'd change</h3><p>Renewal dates are stored as a day and a month, with no year. So on 31 December, a subscription renewing on 1 January looks like it was a year ago, and the warning never comes. I found that when I reread the code for this page. Storing the full date fixes it.</p>
   
 </dialog>

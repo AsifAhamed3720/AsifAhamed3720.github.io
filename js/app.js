@@ -2,7 +2,7 @@
 // and how far between them; each project's own module runs what's inside it.
 import { createRace } from "./race.js";
 import { createDesk } from "./desk.js";
-import { roomPoints } from "./room.js";
+import { roomPoints, roomReady } from "./room.js";
 import { createSea } from "./sea.js";
 import { createBudget } from "./budget.js";
 import { createLayers } from "./layers.js";
@@ -287,7 +287,8 @@ function goFlat() {
 }
 
 let resized = 0;
-addEventListener("resize", () => { clearTimeout(resized); resized = setTimeout(() => { held = 0; skills.fit(); desk.paint(); measured.clear(); budget.measure(); }, 150); });
+addEventListener("resize", () => { clearTimeout(resized); resized = setTimeout(() => { held = 0; skills.fit(); measured.clear(); budget.measure(); }, 150); });
+roomReady.then(() => measured.delete("paper"));
 document.fonts?.ready.then(() => { skills.fit(); measured.clear(); budget.measure(); });
 
 // The words, the menu, the colours and the demos don't wait for the 3D scene:
