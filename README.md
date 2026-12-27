@@ -12,6 +12,7 @@ One cloud of 30,002 points runs through the whole page. It spells my name, then 
 | Turtle | SEATRU, a site for Malaysia's Sea Turtle Research Unit | Bring a tagged turtle to its beach and import her tag file |
 | Budget | Balance Buddy, an Android app | Drop expenses into a budget and see the renewal warning |
 | Skills | | Pick a skill and see where I used it |
+| Timeline | | My work, degree and projects by date, linked to their sections |
 
 ## Run it
 
@@ -33,7 +34,7 @@ js/scene.js       The WebGL2 drawing: points, arrows, vessel surface
 js/shapes.js      Turns pictures and words into places for the points
 js/worlds.js      Each section's own colours
 js/nav.js, skills.js, end.js, sheets.js, theme.js
-                  The menu line, the skills, the ending, the dialogs, dark and light
+                  The menus, the skills, the ending, the dialogs, dark and light
 js/desk.js, room.js, exam.js                  Smart Student Blueprint
 js/mesh.js, layers.js, vessel-*.js, ct-layers.js   From Normals to Mesh
 js/race.js, web.js, web-data.js               Web crawler

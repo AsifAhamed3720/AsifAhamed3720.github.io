@@ -60,6 +60,7 @@
   <nav aria-label="Projects"><a href="#ssb" data-name="Smart Student Blueprint">Desk</a><a href="#scan" data-name="From Normals to Mesh">Scan</a><a href="#race" data-name="Budgeted web crawler">Crawler</a><a href="#seatru" data-name="SEATRU">Turtle</a><a href="#balance" data-name="Balance Buddy">Budget</a><a href="#path" class="brief" data-name="What I've built with">Skills</a><canvas aria-hidden="true"></canvas></nav>
   <a href="#short" data-open="short" class="brief">Short version</a>
   <button type="button" id="theme" aria-label="Switch theme"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><path class="moon" d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg></button>
+  <button type="button" id="burger" data-open="menu" aria-haspopup="dialog" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </header>
 
 <main>
@@ -231,10 +232,19 @@
       <p id="skill-where"></p>
     </div>
     <div id="skill-list" role="group" aria-label="Skills"></div>
+    <p id="speak">I speak English, Bengali and Hindi.</p>
+  </section>
+
+  <section class="wrap" id="timeline">
+    <h2>Timeline</h2>
     <dl id="lines">
       <div><dt>Klaviyo Developer, Artic Maze</dt><dd>June 2026 to now</dd><dd class="what">I build complex Klaviyo flows around what each client's store needs, and help add features to online stores and landing pages.</dd></div>
+      <div><dt><a href="#ssb">Smart Student Blueprint</a></dt><dd>May 2026 to now</dd><dd class="what">Designed and built by me, run with my co-founder.</dd></div>
       <div><dt>BSc (Hons) Computer Science with AI, 2:1, University of Nottingham Malaysia</dt><dd>2021 to June 2025</dd></div>
-      <div><dt>English, Bengali, Hindi</dt><dd>Spoken</dd></div>
+      <div><dt><span><a href="#scan">From Normals to Mesh</a>, my dissertation</span></dt><dd>October 2024 to May 2025</dd></div>
+      <div><dt><a href="#race">Budgeted web crawler</a></dt><dd>Spring 2025, rewritten November 2026</dd></div>
+      <div><dt><a href="#balance">Balance Buddy</a></dt><dd>October to December 2024</dd></div>
+      <div><dt><span><a href="#seatru">SEATRU</a>, in a team of four</span></dt><dd>2023 to 2024</dd></div>
     </dl>
   </section>
 
@@ -255,6 +265,17 @@
   </section>
 </main>
 
+<dialog id="menu" aria-label="Menu">
+  <button type="button" class="close" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <ul>
+    <li><a href="#top" data-close>About me</a></li>
+    <li><a href="#ssb" data-close>Projects</a>
+      <ul><li><a href="#ssb" data-close>Smart Student Blueprint</a></li><li><a href="#scan" data-close>From Normals to Mesh</a></li><li><a href="#race" data-close>Budgeted web crawler</a></li><li><a href="#seatru" data-close>SEATRU</a></li><li><a href="#balance" data-close>Balance Buddy</a></li></ul></li>
+    <li><a href="#timeline" data-close>Timeline</a></li>
+    <li><a href="#me" data-close>Contact</a></li>
+  </ul>
+  <p><a class="link" href="#path" data-close>Skills</a><button class="link" type="button" data-open="short">Short version</button></p>
+</dialog>
 <dialog id="short" aria-labelledby="short-h">
   <button type="button" class="close" data-close aria-label="Close">×</button>
   <h2 id="short-h">Asif Ahamed Siddique</h2>

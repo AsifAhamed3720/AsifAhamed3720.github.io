@@ -4,7 +4,7 @@
 import { isLight } from "./theme.js";
 
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const nav = document.querySelector("header nav"), canvas = nav.querySelector("canvas"), links = [...nav.querySelectorAll("a")];
+const nav = document.querySelector("header nav"), canvas = nav.querySelector("canvas"), links = [...nav.querySelectorAll("a")], inMenu = [...document.querySelectorAll("#menu li li a")];
 const places = links.map((a) => document.querySelector(a.hash).closest("section, #story"));
 const TALL = 22, GRAINS = Array.from({ length: 110 }, (_, i) => ({ u: (i + Math.random()) / 110, v: Math.random() ** 3 * (Math.random() < 0.5 ? -1 : 1), pace: 4 + Math.random() * 9, r: 0.6 + Math.random() * 0.65, x: null, y: 0 }));
 
@@ -43,14 +43,14 @@ function draw(time) {
 }
 const wake = () => { if (!running && spots.length) { running = true; last = performance.now(); requestAnimationFrame(draw); } };
 
-/** Which project the middle of the screen is in; none on the first and last screens. */
+/** Which project the middle of the screen is in; none on the first screen, nor past the skills. */
 export function follow() {
-  const line = innerHeight * 0.55, end = document.querySelector("#me").getBoundingClientRect().top < line;
+  const line = innerHeight * 0.55, end = document.querySelector("#timeline").getBoundingClientRect().top < line;
   const now = end ? -1 : places.findLastIndex((p) => p.getBoundingClientRect().top < line);
   if (theme !== isLight()) { measure(); wake(); }
   if (now === here) return;
   here = now;
-  links.forEach((a, i) => (i === here ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+  for (const a of [...links, ...inMenu]) a.hash === links[here]?.hash ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
   wake();
 }
 

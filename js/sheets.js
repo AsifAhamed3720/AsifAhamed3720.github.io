@@ -1,6 +1,6 @@
-// The short version and the stories behind each project: dialogs that open over
-// the page, so nothing in the scenes has to move. Each has its own address
-// (#short, #case-exam …), so one can be sent to somebody.
+// The menu, the short version and the stories behind each project: dialogs that
+// open over the page, so nothing in the scenes has to move. All but the menu
+// have their own address (#short, #case-exam …), so one can be sent to somebody.
 const sheets = [...document.querySelectorAll("dialog")];
 const clean = () => history.replaceState(null, "", location.pathname + location.search);
 
@@ -10,7 +10,7 @@ function open(id) {
   sheets.forEach((d) => d.open && d.close());
   sheet.showModal();
   sheet.scrollTop = 0;
-  history.replaceState(null, "", `#${id}`);
+  if (id !== "menu") history.replaceState(null, "", `#${id}`);
 }
 
 document.addEventListener("click", (e) => {
