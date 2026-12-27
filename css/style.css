@@ -104,6 +104,13 @@ header nav{transition:translate .6s cubic-bezier(.3,.7,.2,1)}.at-top header nav{
 .say{display:grid;gap:12px;color:var(--soft);max-width:62ch}
 .say .lead,.step .lead,.sea-words .lead{font:500 clamp(27px,2.7vw,40px)/1.1 var(--display);color:var(--ink);letter-spacing:-.01em;display:block;max-width:none;text-wrap:balance}
 .facts{display:grid;gap:4px;font-size:15.5px;line-height:1.55;color:var(--soft)}.facts p:last-child{display:flex;flex-wrap:wrap;gap:0 26px}
+/* Beside the words, the facts are as tall as they are: the first lines are level, and so are the last.
+   The first link is the one to follow (the platform is live, at its own address), so it stands out. */
+:is(#ssb,#race) .facts{font-size:clamp(17px,1.32vw,19px);line-height:1.5;text-wrap:balance}
+:is(#ssb,#race) .facts p:last-child{display:grid;justify-items:start}
+:is(#ssb,#race) .facts .link:first-child{font-size:clamp(28px,2.3vw,34px)!important;font-weight:700!important;color:var(--accent);text-decoration-thickness:2px!important}
+:is(#ssb,#race) .facts .link:first-child:hover{color:var(--ink)}
+@media(min-width:821px){:is(#ssb,#race) .facts{align-self:stretch;align-content:space-between;margin-bottom:-8px}}
 .open,.real,.wrap>.small,.bb>.say,.bb>.facts,.bb-words>*{text-shadow:0 0 14px var(--bg),0 0 4px var(--bg)}
 .giant{letter-spacing:-.03em;line-height:.88;white-space:nowrap}
 .lead{color:var(--soft);max-width:66ch;display:grid;gap:10px}
