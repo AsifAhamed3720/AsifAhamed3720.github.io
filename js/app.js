@@ -17,7 +17,9 @@ import { follow as followMenu } from "./nav.js";
 
 const $ = (s) => document.querySelector(s);
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const small = Math.min(innerWidth, innerHeight) < 600 || (navigator.hardwareConcurrency || 8) <= 4;
+// By the screen alone: some browsers (Brave) make up how many processor cores there are, so that
+// says nothing about the computer. One that turns out slow gets fewer points as it runs (frame).
+const small = Math.min(innerWidth, innerHeight) < 600;
 const story = $("#story"), canvas = $("#stage"), panelsEl = $(".panels");
 const steps = [...document.querySelectorAll(".step")], bridge = $(".bridge"), rail = [...document.querySelectorAll(".rail i")];
 const now = () => performance.now() / 1000;
