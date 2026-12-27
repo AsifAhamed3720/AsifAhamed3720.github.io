@@ -7,7 +7,10 @@ const SLICES = 34;
 // ── Shaders ──────────────────────────────────────────────────────────────────
 const HEAD = `#version 300 es
 precision highp float; precision highp int;
-uniform float uLight;
+uniform float uLight, uTall, uSlip;
+// The canvas can reach past the screen above and below (app.js § pin). Everything
+// is placed as if it didn't, and fitted into it here.
+vec4 onto(vec4 p) { p.y = (p.y - uSlip * p.w) * uTall; return p; }
 vec3 by(vec3 dark, vec3 light) { return mix(dark, light, uLight); }
 // The five projects' colours, in their order, from the left of the screen to the right.
 vec3 five(float x) {
@@ -34,7 +37,7 @@ uniform float uGather, uSweep, uFlat, uSpread, uDim, uCover, uTime, uSize, uDpr,
 uniform vec2 uPx, uCursor; uniform vec4 uPanel[2], uTurtle, uBox[3];
 uniform vec4 uLimb[24], uNeck, uSun; uniform mat3 uBody; uniform vec2 uEye;   // the turtle's pose (turtle.js)
 uniform int uKind[3]; uniform float uFree[3];
-uniform mat3 uSway; uniform sampler2D uPages, uForm0, uForm1, uForm2, uName; uniform vec4 uNameBox, uQuiet[3]; uniform float uSpell, uIntro, uStream, uNarrow, uFinale; uniform int uPageCount;
+uniform mat3 uSway; uniform sampler2D uPages, uForm0, uForm1, uForm2, uName; uniform vec4 uNameBox, uQuiet[3]; uniform float uSpell, uIntro, uStream, uNarrow, uFinale, uDrift; uniform int uPageCount;
 out vec4 vCol;
 vec3 inkColour() { return by(mix(vec3(0.87, 0.84, 1.0), vec3(0.66, 0.55, 0.98), aRand.x * 0.8), mix(vec3(0.22, 0.10, 0.50), vec3(0.45, 0.20, 0.88), aRand.x)); }
 struct Look { vec2 at; vec3 col; float a; float s; };
@@ -44,8 +47,10 @@ Look stars() {
   vec3 star = (aRand.xyz - 0.5) * vec3(4.2, 2.6, 2.2);
   star.xy += 0.03 * sin(uTime * 0.25 + aRand.zy * 40.0);
   vec4 c = view(star);
+  vec2 at = c.xy / c.w;
+  if (uDrift != 0.0) at.y = mod(at.y + uDrift + 2.7, 5.4) - 2.7;   // they have gone along with the page
   float twinkle = 0.7 + 0.3 * sin(uTime * (0.6 + aRand.y) + aRand.x * 50.0);
-  return Look(c.xy / c.w, by(vec3(0.53, 0.44, 0.78), vec3(0.45, 0.33, 0.78)), (0.16 + 0.75 * pow(aRand.x, 5.0)) * twinkle, (1.3 + 1.7 * aRand.y) * 2.6 / c.w);
+  return Look(at, by(vec3(0.53, 0.44, 0.78), vec3(0.45, 0.33, 0.78)), (0.16 + 0.75 * pow(aRand.x, 5.0)) * twinkle, (1.3 + 1.7 * aRand.y) * 2.6 / c.w);
 }
 
 Look vessel() {
@@ -154,8 +159,12 @@ Look flatForm(int k) {
   }
   vec2 px = box.xy + q * box.zw; float a = 0.8, size = 1.7;
   if (part == 2) {                 // the sea: swell, a wake, and gifts passing through
-    float swell = sin(px.x * 0.011 + uTime * 0.7 + sin(px.y * 0.013 + uTime * 0.3) * 1.6) * sin(px.y * 0.017 - uTime * 0.45);
-    px += vec2(cos(uTime * 0.5 + px.y * 0.02), swell) * 7.0;
+    // It fills the screen, and on a phone it goes along with the page: what leaves above comes back below.
+    float gone = uDrift * uPx.y * 0.5, past = uPx.y * (1.0 / uTall - 1.0) * 0.5, all = box.w + 2.0 * past;
+    if (uDrift != 0.0) px.y = mod(q.y * all - gone, all) - past;
+    float deep = px.y + gone;
+    float swell = sin(px.x * 0.011 + uTime * 0.7 + sin(deep * 0.013 + uTime * 0.3) * 1.6) * sin(deep * 0.017 - uTime * 0.45);
+    px += vec2(cos(uTime * 0.5 + deep * 0.02), swell) * 7.0;
     vec2 off = px - uTurtle.xy; float near = 1.0 - smoothstep(0.0, uTurtle.w * 1.9, length(off));
     px += normalize(off + 0.001) * near * uTurtle.w * 0.75;
     vec2 hand = px - uCursor; float touch = 1.0 - smoothstep(0.0, 130.0, length(hand));
@@ -220,7 +229,7 @@ void main() {
     }
     o.a *= 1.0 - 0.84 * over;
   }
-  gl_Position = vec4(o.at, 0.0, 1.0); gl_PointSize = max(1.0, o.s * uSize * uDpr * (1.0 + 0.2 * uLight));
+  gl_Position = onto(vec4(o.at, 0.0, 1.0)); gl_PointSize = max(1.0, o.s * uSize * uDpr * (1.0 + 0.2 * uLight));
   vCol = vec4(o.col, min(1.0, o.a * (1.0 + 0.4 * uLight)));
 }`;
 const POINT_FS = `${HEAD}
@@ -235,7 +244,7 @@ uniform float uGrow, uFront, uCover; out vec4 vCol;
 void main() {
   float fixedYet = smoothstep(-0.02, 0.03, uFront - aInfo.z);
   float turn = mix(aInfo.y, 1.0, fixedYet), live = exp(-abs(uFront - aInfo.z) * 40.0);
-  gl_Position = view(aPos + aNor * turn * aInfo.x * uGrow * (0.026 + 0.014 * live));
+  gl_Position = onto(view(aPos + aNor * turn * aInfo.x * uGrow * (0.026 + 0.014 * live)));
   vec3 col = mix(by(vec3(1.0, 0.42, 0.56), vec3(0.85, 0.10, 0.36)), by(vec3(0.42, 0.70, 1.0), vec3(0.08, 0.36, 0.90)), smoothstep(-0.2, 0.2, turn)) + live * by(vec3(0.35), vec3(-0.08));
   float gone = smoothstep(-0.02, 0.02, uCover - aInfo.z);
   vCol = vec4(col, min(1.0, uGrow * 2.0) * (0.25 + 0.7 * aInfo.x) * (1.0 - gone));
@@ -246,7 +255,7 @@ in vec4 vCol; uniform float uSolid; out vec4 o; void main() { o = vec4(vCol.rgb 
 const MESH_VS = `${HEAD}${VIEW}
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor; layout(location=2) in float aAlong;
 out vec3 vN; out float vAlong, vZ;
-void main() { vZ = aPos.z; vN = uTurn * aNor; vAlong = aAlong; gl_Position = view(aPos); }`;
+void main() { vZ = aPos.z; vN = uTurn * aNor; vAlong = aAlong; gl_Position = onto(view(aPos)); }`;
 const MESH_FS = `${HEAD}
 in vec3 vN; in float vAlong, vZ; uniform float uCover, uCut; out vec4 o;
 void main() {
@@ -268,12 +277,12 @@ void main() {
   float z = (float(gl_InstanceID) + 0.5) * 0.58 / float(${SLICES}) - 0.29;
   vec2 q = vec2[4](vec2(-1,-1), vec2(1,-1), vec2(1,1), vec2(-1,1))[gl_VertexID] * vec2(0.38, 0.30);
   float now = exp(-abs(z - uSweep + 0.012) * 70.0);
-  gl_Position = view(vec3(q, z * (1.0 + uSpread)));
+  gl_Position = onto(view(vec3(q, z * (1.0 + uSpread))));
   vCol = vec4(by(vec3(0.62, 0.56, 1.0), vec3(0.38, 0.20, 0.80)), uShow * (1.0 + uLight) * (0.06 * step(z, uSweep) + 0.8 * now));
 }`;
 
 const BACK_VS = `${HEAD}
-out vec2 uv; void main() { uv = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0; gl_Position = vec4(uv * 2.0 - 1.0, 0.999, 1.0); }`;
+out vec2 uv; void main() { uv = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0; gl_Position = vec4(uv * 2.0 - 1.0, 0.999, 1.0); uv.y = (uv.y * 2.0 - 1.0) / uTall * 0.5 + 0.5; }`;
 const BACK_FS = `${HEAD}
 in vec2 uv; uniform vec2 uGlow; uniform vec3 uGround, uGlowing; uniform float uAspect, uLit, uWater, uFinale, uTime; out vec4 o;
 void main() {
@@ -281,14 +290,14 @@ void main() {
   vec3 c = uGround + uGlowing * exp(-d * d * 5.0) * uLit;   // the colours of the project on screen (worlds.js)
   c = mix(c, mix(by(vec3(0.020, 0.075, 0.130), vec3(0.89, 0.96, 0.97)), by(vec3(0.030, 0.200, 0.270), vec3(0.60, 0.86, 0.90)), smoothstep(0.1, 0.9, uv.x)), uWater);
   // The last light, along the bottom edge.
-  float low = exp(-uv.y * (3.6 + 0.7 * sin(uv.x * 5.0 + uTime * 0.25) + 0.5 * sin(uv.x * 11.0 - uTime * 0.17))) * uFinale;
+  float low = exp(-max(0.0, uv.y) * (3.6 + 0.7 * sin(uv.x * 5.0 + uTime * 0.25) + 0.5 * sin(uv.x * 11.0 - uTime * 0.17))) * uFinale;
   c = mix(c + five(uv.x) * low * 0.36, mix(c, five(uv.x), low * 0.30), uLight);
   c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.99, 78.23))) * 43758.5) - 0.5) / 255.0;
   o = vec4(c, 1.0);
 }`;
 
 // ── The scene ────────────────────────────────────────────────────────────────
-export function createScene(canvas, { pages, pageCount, small, still }) {
+export function createScene(canvas, { pages, pageCount, small, still, pad = 0 }) {
   // With no graphics chip the browser would draw this on the processor and keep it fully busy,
   // so it is told to refuse, and the page shows its stills instead (goFlat in app.js).
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });
@@ -360,10 +369,11 @@ export function createScene(canvas, { pages, pageCount, small, still }) {
   for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
 
   let count = small ? 13000 : mesh.n, sharp = Math.min(devicePixelRatio || 1, small ? 2 : 1.75);
-  let w = 0, h = 0, dpr = 1;
+  const least = Math.max(1, sharp / 2);  // below this the grains are coarser than the screen, and shimmer
+  let w = 0, h = 0, dpr = 1;             // the screen's size, without what reaches past it
   const resize = () => {
-    w = canvas.clientWidth; h = canvas.clientHeight; dpr = sharp;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    w = canvas.clientWidth; h = canvas.clientHeight - 2 * pad; dpr = sharp;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round((h + 2 * pad) * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
   };
   new ResizeObserver(resize).observe(canvas);
@@ -393,6 +403,7 @@ export function createScene(canvas, { pages, pageCount, small, still }) {
 
   return {
     points: mesh.n,
+    get height() { return h; },
     /** Give a flat picture its points (shapes.js), or replace them. */
     setForm(name, data) {
       const full = new Float32Array(rows * 256 * 4);
@@ -406,10 +417,10 @@ export function createScene(canvas, { pages, pageCount, small, still }) {
     /** The page is running slowly: fewer points, then fewer pixels. */
     ease() {
       if (count > 9000) { count = Math.max(9000, Math.round(count * 0.6)); return; }
-      if (sharp > 1) { sharp = Math.max(1, sharp * 0.75); resize(); }
+      if (sharp > least) { sharp = Math.max(least, sharp * 0.75); resize(); }
     },
     /** `mix`: { forms: three of { kind, name, box, free }, first, second } */
-    draw(pose, time, panels, mix, sea) {
+    draw(pose, time, panels, mix, sea, { slip = 0, drift = 0, lift = 0 } = {}) {
       const showsVessel = mix.forms.some((f, i) => f.kind === KIND.VESSEL && (i === 2 ? mix.second > 0 : mix.second < 1));
       const sway = matrix(still ? [0.3, 0.12] : [0.42 * Math.sin(time * 0.45), 0.12]);
       // Which way the viewer is, along her own three axes: her shell hides what is behind it from there.
@@ -420,7 +431,7 @@ export function createScene(canvas, { pages, pageCount, small, still }) {
         uMix1: mix.first, uMix2: mix.second, uForm0: 1, uForm1: 2, uForm2: 3, uName: 4,
         uSpell: mix.name ? 1 : 0, uNameBox: mix.name || [0, 0, 1, 1], uIntro: mix.intro ?? 1, uQuiet: mix.quiet || new Array(12).fill(-999), uStream: mix.stream || 0, uNarrow: w > 900 ? 0.085 : 0.18,
         uTurtle: sea.turtle, uLimb: sea.pose.limbs, uBody: sea.pose.body, uNeck: sea.pose.neck, uSun: sea.pose.sun, uEye: [eye[0] / eye[2], eye[1] / eye[2]], uCursor: sea.cursor, uPulse: sea.pulse,
-        uAspect: w / h, uZoom: pose.zoom, uShift: pose.shift, uTime: time, uDpr: dpr, uSize: small ? 1.1 : 1, uPx: [w, h],
+        uTall: h / (h + 2 * pad), uSlip: slip, uDrift: drift, uAspect: w / h, uZoom: pose.zoom, uShift: [pose.shift[0], pose.shift[1] + lift], uTime: time, uDpr: dpr, uSize: small ? 1.1 : 1, uPx: [w, h],
         uGather: pose.gather, uSweep: pose.sweep, uFlat: pose.flat, uSpread: pose.spread, uDim: pose.dim, uCover: pose.cover,
         uCut: pose.cut, uGrow: pose.grow, uFront: pose.front, uShow: pose.frames, uPanel: panels, uPages: 0, uPageCount: pageCount,
         uGlow: [0.5 + pose.shift[0] / 2, 0.5 + pose.shift[1] / 2], uGround: pose.ground, uGlowing: pose.glow, uLit: pose.lit, uLight: pose.light, uSolid: pose.light, uWater: pose.water, uFinale: pose.finale,

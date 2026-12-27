@@ -234,6 +234,27 @@ for (const end of ["pointerup", "pointercancel"]) story.addEventListener(end, ()
 const onScreen = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
 const show = (el, x) => { const v = el.contains(document.activeElement) ? 1 : x; if (el.dataset.seen !== v.toFixed(2)) { el.dataset.seen = v.toFixed(2); el.style.opacity = v; el.style.pointerEvents = v < 0.2 ? "none" : ""; } };
 
+// A phone scrolls the page by itself, between the frames drawn here: at 30 a second
+// (an iPhone saving power) the points would lag behind the words they belong to on
+// every other one, and look doubled. So where they belong to the page, the canvas is
+// laid on the page and scrolls with it, by whole pixels so the grains keep their
+// shape; it reaches a little past the screen for what comes in meanwhile. The vessel
+// belongs to the screen, as the words beside it do, and so does the turtle's sea
+// while it is held there: for those the canvas stays put.
+const PAD = touch ? 120 : 0;
+let drift = 0, from = null;           // how far the stars and the sea have gone along, in half screens
+canvas.style.height = `calc(100lvh + ${2 * PAD}px)`; canvas.style.transform = `translate3d(0,${-PAD}px,0)`;
+const seaStage = $("#sea-stage"), heldSea = () => Math.abs(top(seaStage)) < 0.5 && $("#seatru").getBoundingClientRect().bottom > seaStage.offsetHeight + 0.5;
+const onPage = (e) => touch && (e.vessel < 0.5 || (e.stage > 5.9 && !heldSea()));
+function pin(paged) {
+  const y = Math.round(scrollY), half = scene.height / 2;
+  if (paged && from !== null) drift = drift + (scrollY - from) / half || 1e-6;
+  from = scrollY;
+  canvas.classList.toggle("paged", paged);
+  canvas.style.transform = `translate3d(0,${(paged ? y : 0) - PAD}px,0)`;
+  return { slip: paged ? (scrollY - y) / half : 0, drift: touch ? drift : 0 };
+}
+
 let last = 0, slow = 0, idleKey = "";
 function frame() {
   requestAnimationFrame(frame);
@@ -272,10 +293,14 @@ function frame() {
   idleKey = key;
 
   // The first screen has its own pose; the slices wait for the paper to go.
-  scene.draw({ ...pose(e.vessel > 0 ? Math.max(1, e.stage) : 0, time), ...ground }, time, race.boxes(), plan(time), sea.state);
+  const look = pose(e.vessel > 0 ? Math.max(1, e.stage) : 0, time), forms = plan(time);
+  // On the first screen the picture goes up with its name, until the points have begun to leave it.
+  const lift = touch && !(e.vessel > 0) ? Math.min(Math.max(0, scrollY), scene.height * 0.3) / (scene.height / 2) * (1 - ramp(e.paper, 0.15, 0.5)) : 0;
+  scene.draw({ ...look, ...ground }, time, race.boxes(), forms, sea.state, { ...pin(onPage(e)), lift });
   // Ignore the gaps from a tab that was asleep.
   if (gap < 0.25) slow = slow * 0.95 + gap * 0.05;
-  if (slow > 0.03) { scene.ease(); slow = 0.016; }
+  // 30 frames a second is what a phone saving power allows, and not a sign of struggling.
+  if (slow > 0.042) { scene.ease(); slow = 0.016; }
 }
 
 /** No 3D here, or the browser took it back: stills, and the rest drawn in 2D. */
@@ -286,8 +311,11 @@ function goFlat() {
   for (const el of [...desk.parts, budget.phone, budget.canvas]) el.style.opacity = el.style.pointerEvents = "";
 }
 
-let resized = 0;
-addEventListener("resize", () => { clearTimeout(resized); resized = setTimeout(() => { held = 0; skills.fit(); measured.clear(); budget.measure(); }, 150); });
+let resized = 0, wide = innerWidth;
+addEventListener("resize", () => {
+  if (touch && innerWidth === wide) return;   // only the browser's own bar, coming or going with the scroll
+  wide = innerWidth; clearTimeout(resized); resized = setTimeout(() => { held = 0; skills.fit(); measured.clear(); budget.measure(); }, 150);
+});
 roomReady.then(() => measured.delete("paper"));
 document.fonts?.ready.then(() => { skills.fit(); measured.clear(); budget.measure(); });
 
@@ -304,7 +332,7 @@ try {
   // The name is copied from the real heading, so its typeface has to be there.
   await Promise.race([document.fonts?.load("700 100px 'Cormorant Garamond'"), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
   KIND = kinds;
-  const made = createScene(canvas, { pages, pageCount: PAGES, small, still });
+  const made = createScene(canvas, { pages, pageCount: PAGES, small, still, pad: PAD });
   if (made) for (const [name, make] of Object.entries(SHAPES)) made.setForm(name, make(made.points, small));
   scene = made;
 } catch (err) { console.warn("3D scene unavailable:", err); }
