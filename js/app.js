@@ -113,9 +113,11 @@ if (touch) {
 }
 
 // ── From one project to the next ─────────────────────────────────────────────
+/** How far you scroll while the first screen becomes the desk. */
+const pouring = () => Math.max(1, top(desk.el) + scrollY - innerHeight * 0.45);
 // How far each change has gone, from where things are on screen (0 to 1).
 const CHANGES = {
-  paper: () => { const y = top(desk.el), first = y + scrollY; return (scrollY - innerHeight * 0.05) / Math.max(1, first - innerHeight * 0.4 - innerHeight * 0.05); },
+  paper: () => (scrollY - innerHeight * 0.05) / pouring(),
   vessel: () => (innerHeight * 0.95 - $("#ssb").getBoundingClientRect().bottom) / (innerHeight * 0.55),
   // The beach reaches up into the end of the crawler's section, so the sea starts that much sooner.
   sea: () => (innerHeight + sea.head - $("#race").getBoundingClientRect().bottom) / innerHeight,
@@ -127,8 +129,26 @@ const CHANGES = {
 };
 const goals = { stage: vesselStage, ...CHANGES }, eased = {};
 let raw = 1;                          // the stage the scroll asks for
+// The pour follows the scroll like a weight on a spring that doesn't swing: a wheel
+// moves the page in steps, and this has no sudden starts to pass on to the points.
+// It runs a little past both ends, so that it is still moving when it gets there.
+const pour = { at: null, speed: 0, trail: 0 };
+function glide(dt) {
+  const goal = clamp(CHANGES.paper(), -0.05, 1.05);
+  if (pour.at === null || still) { pour.at = goal; pour.speed = 0; }
+  // A finger's scroll is smooth already, so there it follows more closely.
+  const k = touch ? 20 : 11, off = pour.at - goal, push = pour.speed + k * off, fade = Math.exp(-k * dt);
+  pour.at = goal + (off + push * dt) * fade; pour.speed = (pour.speed - k * push * dt) * fade;
+  if (Math.abs(pour.at - goal) < 0.0002 && Math.abs(pour.speed) < 0.002) { pour.at = goal; pour.speed = 0; }
+  // How far the page has run ahead of it, in half screens. All of it counts, or the wheel's steps
+  // would show through; only in a rush does it stop growing, short of half a screen.
+  const ahead = (goal - pour.at) * pouring() / (innerHeight / 2);
+  pour.trail = ahead / (1 + (ahead / 0.9) ** 4) ** 0.25;
+  return clamp(pour.at);
+}
 function follow(dt) {
   for (const [k, f] of Object.entries(goals)) {
+    if (k === "paper") { eased.paper = glide(dt); continue; }
     let goal = k === "stage" ? f() : clamp(f());
     if (k === "stage") {
       raw = goal;
@@ -158,16 +178,19 @@ function say(name) {
 // the stream aims for on a wide screen.
 const quietly = [$("#hero-words"), $("#ssb-name"), $("#ssb .open")];
 function gap() {
-  const b = $("#ssb .say").getBoundingClientRect();
-  return b.right < innerWidth * 0.75 ? b.right + 50 : innerWidth / 2;
+  const a = $("#ssb .say").getBoundingClientRect().right, b = $("#ssb .facts").getBoundingClientRect().left;
+  return b - a > 90 ? (a + b) / 2 : innerWidth / 2;
 }
-let paradeFrom = null, openedAt = null;
+let paraded = -1.2, opened = null, openedAt = null;   // seconds into the parade, and how far the opening is
 const INTRO = 2.6;                    // seconds for the stars to become the name
-function parade(time) {
+/** Two shapes and how far between them. Once the points are leaving for the desk the
+ *  shape stays as it is, or finishes its change: a new one would scatter them on their way. */
+function parade(dt) {
   if (still) return ["vessel", "vessel", 0];
-  paradeFrom ??= time;
-  const s = Math.max(0, time - paradeFrom - 1.2) / (HOLD + MORPH), i = Math.floor(s), into = (s - i) * (HOLD + MORPH);
-  return [PARADE[i % 5], PARADE[(i + 1) % 5], ramp(into, HOLD, HOLD + MORPH)];
+  const turn = HOLD + MORPH, into = Math.max(0, paraded) % turn;
+  if (!eased.paper || into > HOLD) paraded += dt;
+  const i = Math.floor(Math.max(0, paraded) / turn);
+  return [PARADE[i % 5], PARADE[(i + 1) % 5], ramp(Math.max(0, paraded) - i * turn, HOLD, turn)];
 }
 
 const measured = new Set();          // pictures whose points match the page now
@@ -189,7 +212,7 @@ function ready(name) {
 const boxOf = (el) => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; };
 
 /** The forms in play: two that blend first, then a third over both. */
-function plan(time) {
+function plan(time, dt) {
   const vessel = { kind: KIND.VESSEL }, web = { kind: KIND.WEB }, e = eased;
   const page = (name, box) => ({ kind: KIND.FLAT, name, box });
   const between = (a, b, m) => ({ forms: [a, a, b], first: 0, second: m });
@@ -208,11 +231,13 @@ function plan(time) {
   if (e.vessel > 0) return between(paper, vessel, e.vessel);
   ready("hero");
   openedAt ??= time;
-  const [a, b, m] = parade(time), intro = still || scrollY > innerHeight * 0.5 ? 1 : Math.min(1, (time - openedAt) / INTRO);
+  // Scrolled already, the opening hurries, but still plays to its end.
+  opened = opened === null ? (still || scrollY > innerHeight * 0.5 ? 1 : clamp((time - openedAt) / INTRO)) : Math.min(1, opened + dt / INTRO * (e.paper ? 2.5 : 1));
+  const [a, b, m] = parade(dt);
   const now = m > 0.5 ? b : a;
   if (now !== say.last) { say.last = now; say(now); }
   const free = (n) => (n === "vessel" ? vessel : { kind: KIND.FLAT, name: n, free: true, box: [0, 0, ...FREE[n]] });
-  return { forms: [free(a), free(b), paper], first: m, second: e.paper, name: boxOf(title), intro, quiet: quietly.flatMap(boxOf), stream: gap() };
+  return { forms: [free(a), free(b), paper], first: m, second: e.paper, name: boxOf(title), intro: opened, quiet: quietly.flatMap(boxOf), stream: gap() };
 }
 
 // ── Drag to turn ─────────────────────────────────────────────────────────────
@@ -232,7 +257,7 @@ for (const end of ["pointerup", "pointercancel"]) story.addEventListener(end, ()
 
 // ── Every frame ──────────────────────────────────────────────────────────────
 const onScreen = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
-const show = (el, x) => { const v = el.contains(document.activeElement) ? 1 : x; if (el.dataset.seen !== v.toFixed(2)) { el.dataset.seen = v.toFixed(2); el.style.opacity = v; el.style.pointerEvents = v < 0.2 ? "none" : ""; } };
+const show = (el, x) => { const v = el.contains(document.activeElement) ? 1 : x; if (el.dataset.seen !== v.toFixed(3)) { el.dataset.seen = v.toFixed(3); el.style.opacity = v; el.style.pointerEvents = v < 0.2 ? "none" : ""; } };
 
 // A phone scrolls the page by itself, between the frames drawn here: at 30 a second
 // (an iPhone saving power) the points would lag behind the words they belong to on
@@ -282,7 +307,8 @@ function frame() {
   showing.style.opacity = (still ? 1 : arrived) * (1 - ramp(e.paper, 0, 0.18));
 
   // The points arrive first; then the real thing takes their place.
-  for (const el of desk.parts) show(el, ramp(e.paper, 0.86, 1) * (1 - ramp(e.vessel, 0.1, 0.5)));
+  // The desk is there a little earlier, too faint to see, so that the browser has drawn it by then.
+  for (const el of desk.parts) show(el, Math.max(e.paper > 0.3 && !e.vessel ? 0.004 : 0, ramp(e.paper, 0.86, 1) * (1 - ramp(e.vessel, 0.1, 0.5))));
   const phone = ramp(e.coins, 0.86, 1);
   show(budget.phone, phone); show(budget.canvas, phone);
 
@@ -293,10 +319,10 @@ function frame() {
   idleKey = key;
 
   // The first screen has its own pose; the slices wait for the paper to go.
-  const look = pose(e.vessel > 0 ? Math.max(1, e.stage) : 0, time), forms = plan(time);
-  // On the first screen the picture goes up with its name, until the points have begun to leave it.
-  const lift = touch && !(e.vessel > 0) ? Math.min(Math.max(0, scrollY), scene.height * 0.3) / (scene.height / 2) * (1 - ramp(e.paper, 0.15, 0.5)) : 0;
-  scene.draw({ ...look, ...ground }, time, race.boxes(), forms, sea.state, { ...pin(onPage(e)), lift });
+  const look = pose(e.vessel > 0 ? Math.max(1, e.stage) : 0, time), forms = plan(time, dt);
+  // With a finger the picture on the first screen goes up with its name, less and less as its points leave it.
+  const half = scene.height / 2, up = Math.max(0, scrollY) / half, lift = touch && !(e.vessel > 0) ? 0.7 * (1 - Math.exp(-up / 0.7)) : 0;
+  scene.draw({ ...look, ...ground }, time, race.boxes(), forms, sea.state, { ...pin(onPage(e)), lift, gone: up, trail: pour.trail, paged: touch ? 1 : 0 });
   // Ignore the gaps from a tab that was asleep.
   if (gap < 0.25) slow = slow * 0.95 + gap * 0.05;
   // 30 frames a second is what a phone saving power allows, and not a sign of struggling.
@@ -327,6 +353,19 @@ race.drawPages = true;
 window.stepsReady = true;
 root.classList.add("staged");          // in case the page had given up waiting (index.html)
 requestAnimationFrame(frame);
+// The first time a browser draws the desk takes it up to a quarter of a second, and it only
+// does so once the desk is on the screen: the points would freeze just as they land. So a
+// copy is drawn now, too faint to see, while the page is still opening, and then thrown away.
+// The copy comes last on the page, so whoever looks for a part of the desk finds the real one.
+if (top(desk.el) > innerHeight) {
+  const twin = $("#ssb").cloneNode(true), pic = twin.querySelector(".lit"); let drawn = 0, then = now();
+  twin.inert = true; twin.setAttribute("aria-hidden", "true");
+  twin.style.cssText = `position:fixed;inset:${top($("#ssb")) - top(desk.el) + innerHeight * 0.15}px 0 auto;opacity:.004;pointer-events:none`;
+  document.body.append(twin);
+  // Only time with frames in it counts: while the 3D scene is being made there are none.
+  const wait = () => { const t = now(); if (pic.complete) drawn += Math.min(0.03, t - then); then = t; if (drawn < 0.3 && scrollY < 1) requestAnimationFrame(wait); else twin.remove(); };
+  requestAnimationFrame(wait);
+}
 try {
   const { createScene, KIND: kinds } = await import("./scene.js");
   // The name is copied from the real heading, so its typeface has to be there.

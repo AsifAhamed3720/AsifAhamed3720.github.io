@@ -37,7 +37,7 @@ uniform float uGather, uSweep, uFlat, uSpread, uDim, uCover, uTime, uSize, uDpr,
 uniform vec2 uPx, uCursor; uniform vec4 uPanel[2], uTurtle, uBox[3];
 uniform vec4 uLimb[24], uNeck, uSun; uniform mat3 uBody; uniform vec2 uEye;   // the turtle's pose (turtle.js)
 uniform int uKind[3]; uniform float uFree[3];
-uniform mat3 uSway; uniform sampler2D uPages, uForm0, uForm1, uForm2, uName; uniform vec4 uNameBox, uQuiet[3]; uniform float uSpell, uIntro, uStream, uNarrow, uFinale, uDrift; uniform int uPageCount;
+uniform mat3 uSway; uniform sampler2D uPages, uForm0, uForm1, uForm2, uName; uniform vec4 uNameBox, uQuiet[3]; uniform float uSpell, uIntro, uStream, uNarrow, uFinale, uDrift, uTrail, uPaged; uniform vec2 uGone; uniform int uPageCount;
 out vec4 vCol;
 vec3 inkColour() { return by(mix(vec3(0.87, 0.84, 1.0), vec3(0.66, 0.55, 0.98), aRand.x * 0.8), mix(vec3(0.22, 0.10, 0.50), vec3(0.45, 0.20, 0.88), aRand.x)); }
 struct Look { vec2 at; vec3 col; float a; float s; };
@@ -194,16 +194,31 @@ Look blend(Look a, Look b, float m, float late, float bow) {
   return Look(mix(a.at, b.at, f) + side * mid, mix(a.col, b.col, f), mix(a.a, b.a, f) + mix(0.45, -0.25, uLight) * mid, mix(a.s, b.s, f) + mix(1.2, 0.3, uLight) * mid);
 }
 
-/** Off the first screen: the lowest points let go first, and the name and the
- *  picture beside it run together into one stream that fills the exam. */
-Look pour(Look a, Look b, float m) {
-  float late = clamp(0.5 + a.at.y * 0.42 + (aRand.z - 0.5) * 0.35, 0.0, 1.0);
-  float f = clamp(m * 2.0 - late, 0.0, 1.0), mid = smoothstep(0.0, 0.3, f) * smoothstep(1.0, 0.72, f);
-  float fall = mix(f, f * f * (3.0 - 2.0 * f), 0.35), across = smoothstep(0.55, 1.0, f);
-  float centre = uStream / uPx.x * 2.0 - 1.0, wide = uNarrow * (0.25 + 2.2 * aRand.y * aRand.w);
-  vec2 at = vec2(mix(a.at.x, b.at.x, across), mix(a.at.y, b.at.y, fall));
-  at.x = mix(at.x, centre + (aRand.x - 0.5) * wide + 0.03 * sin(at.y * 5.0 - uTime * 1.6) * uNarrow * 4.0, mid * 0.94);
-  return Look(at, mix(a.col, b.col, f), mix(a.a, b.a, f) * (1.0 - mix(0.40, 0.20, uLight) * mid), mix(a.s, b.s, f));
+/** 0 to 1 with no jolt at either end: neither the speed nor its change starts suddenly. */
+float soft(float a, float b, float x) { x = clamp((x - a) / (b - a), 0.0, 1.0); return x * x * x * (x * (x * 6.0 - 15.0) + 10.0); }
+
+float loose = 0.0;                 // how far this point is from both ends of its way (pour)
+/** Off the first screen: the name and the picture beside it let go from below, run
+ *  together into one ribbon, and fill the desk from below. When a point leaves comes
+ *  from its place on the first screen, not from where the scroll has taken it since
+ *  (gone), or every turn of the wheel would push it back along its way. */
+Look pour(Look a, Look b, float m, float gone, float paged) {
+  float high = clamp(0.5 + (a.at.y - gone) * 0.55, 0.0, 1.0), deep = clamp(((0.5 - b.at.y * 0.5) * uPx.y - uBox[2].y) / uBox[2].w, 0.0, 1.0);
+  // The name goes up with the page, so all of it has to be on its way before it is off the screen.
+  float from = mix(0.30, 0.17, paged) * (0.5 * high + 0.5 * aRand.z), to = 0.91 - 0.2 * (0.5 * deep + 0.5 * aRand.y);
+  float t = clamp((m - from) / (to - from), 0.0, 1.0), fall = smoothstep(0.0, 1.0, t), gather = soft(0.0, 0.62, t), spread = soft(0.42, 1.0, t);
+  // Its place across the ribbon is its place across the desk: they fan out without crossing.
+  float across = (b.at.x * uPx.x * 0.5 + uPx.x * 0.5 - uBox[2].x) / uBox[2].z - 0.5, flying = gather * (1.0 - spread);
+  vec2 at = vec2(0.0, mix(a.at.y, b.at.y, fall));
+  float ribbon = uStream / uPx.x * 2.0 - 1.0 + uNarrow * (across * 1.3 + (aRand.x - 0.5) * (0.5 + 2.0 * aRand.w * aRand.w) + 0.35 * sin(at.y * 2.6 - uTime * 0.5));
+  at.x = mix(mix(a.at.x, ribbon, gather), b.at.x, spread);
+  // Letting go, the grains drift a little apart, or a letter would leave as a row of streaks.
+  float air = soft(0.0, 0.2, t) * (1.0 - soft(0.3, 0.95, t));
+  at += air * ((aRand.xz - 0.5) * vec2(0.22, 0.30) + 0.05 * sin(a.at.yx * vec2(5.0, 4.0) + aRand.y * 1.5 + uTime * 0.4)) * vec2(min(1.0, 1.6 / uAspect), 1.0);
+  loose = max(air, flying);
+  // On its own way it keeps to the smoothed scroll; what it leaves and where it lands stay with the page.
+  at.y -= uTrail * mix(paged, 1.0, fall) * soft(0.0, 0.35, t) * (1.0 - soft(0.6, 1.0, t));
+  return Look(at, mix(a.col, b.col, fall), mix(a.a, b.a, fall) * (1.0 - mix(0.36, 0.28, uLight) * loose), mix(a.s, b.s, fall));
 }
 
 void main() {
@@ -218,14 +233,14 @@ void main() {
         if (uMix1 > 0.0) o = blend(o, look(1), uMix1, aRand.y, aRand.w);
       }
       if (uIntro < 1.0) o = blend(stars(), o, uIntro, aRand.y, aRand.w);     // the page opens on stars
-      if (uMix2 > 0.0) { if (uSpell > 0.5) o = pour(o, look(2), uMix2); else o = blend(o, look(2), uMix2, aRand.z, aRand.w); }
+      if (uMix2 > 0.0) { if (uSpell > 0.5) o = pour(o, look(2), uMix2, spells() ? uGone.x : uGone.y, spells() ? 1.0 : uPaged); else o = blend(o, look(2), uMix2, aRand.z, aRand.w); }
     }
   }
   if (uSpell > 0.5) {              // passing words, they pass behind them, dimmed
     vec2 px = vec2(o.at.x * 0.5 + 0.5, 0.5 - o.at.y * 0.5) * uPx; float over = 0.0;
     for (int i = 0; i < 3; i++) {
       vec2 out2 = max(max(uQuiet[i].xy - px, px - uQuiet[i].xy - uQuiet[i].zw), 0.0);
-      over = max(over, 1.0 - smoothstep(0.0, 26.0, length(out2)));
+      over = max(over, 1.0 - smoothstep(0.0, mix(26.0, clamp(uPx.x * 0.055, 30.0, 80.0), loose), length(out2)));
     }
     o.a *= 1.0 - 0.84 * over;
   }
@@ -420,7 +435,7 @@ export function createScene(canvas, { pages, pageCount, small, still, pad = 0 })
       if (sharp > least) { sharp = Math.max(least, sharp * 0.75); resize(); }
     },
     /** `mix`: { forms: three of { kind, name, box, free }, first, second } */
-    draw(pose, time, panels, mix, sea, { slip = 0, drift = 0, lift = 0 } = {}) {
+    draw(pose, time, panels, mix, sea, { slip = 0, drift = 0, lift = 0, gone = 0, trail = 0, paged = 0 } = {}) {
       const showsVessel = mix.forms.some((f, i) => f.kind === KIND.VESSEL && (i === 2 ? mix.second > 0 : mix.second < 1));
       const sway = matrix(still ? [0.3, 0.12] : [0.42 * Math.sin(time * 0.45), 0.12]);
       // Which way the viewer is, along her own three axes: her shell hides what is behind it from there.
@@ -429,7 +444,7 @@ export function createScene(canvas, { pages, pageCount, small, still, pad = 0 })
         uTurn: matrix(pose.turn), uSway: sway,
         uKind: mix.forms.map((f) => f.kind), uFree: mix.forms.map((f) => (f.free ? 1 : 0)), uBox: mix.forms.flatMap((f) => f.box || [0, 0, 1, 1]),
         uMix1: mix.first, uMix2: mix.second, uForm0: 1, uForm1: 2, uForm2: 3, uName: 4,
-        uSpell: mix.name ? 1 : 0, uNameBox: mix.name || [0, 0, 1, 1], uIntro: mix.intro ?? 1, uQuiet: mix.quiet || new Array(12).fill(-999), uStream: mix.stream || 0, uNarrow: w > 900 ? 0.085 : 0.18,
+        uSpell: mix.name ? 1 : 0, uNameBox: mix.name || [0, 0, 1, 1], uIntro: mix.intro ?? 1, uQuiet: mix.quiet || new Array(12).fill(-999), uStream: mix.stream || 0, uNarrow: w > 900 ? 0.13 : 0.4, uGone: [gone, lift], uTrail: trail, uPaged: paged,
         uTurtle: sea.turtle, uLimb: sea.pose.limbs, uBody: sea.pose.body, uNeck: sea.pose.neck, uSun: sea.pose.sun, uEye: [eye[0] / eye[2], eye[1] / eye[2]], uCursor: sea.cursor, uPulse: sea.pulse,
         uTall: h / (h + 2 * pad), uSlip: slip, uDrift: drift, uAspect: w / h, uZoom: pose.zoom, uShift: [pose.shift[0], pose.shift[1] + lift], uTime: time, uDpr: dpr, uSize: small ? 1.1 : 1, uPx: [w, h],
         uGather: pose.gather, uSweep: pose.sweep, uFlat: pose.flat, uSpread: pose.spread, uDim: pose.dim, uCover: pose.cover,
